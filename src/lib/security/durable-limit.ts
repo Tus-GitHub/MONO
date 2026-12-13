@@ -1,0 +1,64 @@
+import "server-only";
+
+import { createHash } from "node:crypto";
+
+import { prisma } from "@/lib/db/prisma";
+import { rateLimit, type RateLimitResult } from "./rate-limit-memory";
+
+/**
+ * Fixed-window rate limiter backed by PostgreSQL, so every serverless instance shares the same
+ * counters. Keys are hashed before storage: no IP address or email is persisted.
+ *
+ * If the database is unreachable the limiter degrades to the per-instance in-memory limiter
+ * rather than blocking sign-in for everyone.
+ */
+const hashKey = (key: string) => createHash("sha256").update(key).digest("hex");
+
+interface Row { count: number; retry: number }
+
+function fallback(key: string, limit: number, windowMs: number): RateLimitResult {
+  return rateLimit(key, limit, windowMs);
+}
+
+function toResult(row: Row | undefined, limit: number, windowMs: number): RateLimitResult {
+  if (!row) return { ok: true, retryAfterSec: 0 };
+  const retryAfterSec = Math.max(1, Math.ceil(Number.isFinite(row.retry) ? row.retry : windowMs / 1000));
+  return row.count > limit ? { ok: false, retryAfterSec } : { ok: true, retryAfterSec: 0 };
+}
+
+/** Count one attempt against `key`; `ok` is false once more than `limit` attempts fall in the window. */
+export async function consumeDurable(key: string, limit: number, windowMs: number): Promise<RateLimitResult> {
+  const secs = windowMs / 1000;
+  try {
+    const rows = await prisma.$queryRaw<Row[]>`
+      INSERT INTO rate_limits ("key", "count", "windowStart") VALUES (${hashKey(key)}, 1, now())
+      ON CONFLICT ("key") DO UPDATE SET
+        "count" = CASE WHEN rate_limits."windowStart" <= now() - make_interval(secs => ${secs}::double precision)
+                       THEN 1 ELSE rate_limits."count" + 1 END,
+        "windowStart" = CASE WHEN rate_limits."windowStart" <= now() - make_interval(secs => ${secs}::double precision)
+                             THEN now() ELSE rate_limits."windowStart" END
+      RETURNING "count", EXTRACT(EPOCH FROM (rate_limits."windowStart" + make_interval(secs => ${secs}::double precision) - now()))::float8 AS retry`;
+    if (Math.random() < 0.01) void prisma.$executeRaw`DELETE FROM rate_limits WHERE "windowStart" < now() - interval '1 day'`.catch(() => {});
+    return toResult(rows[0], limit, windowMs);
+  } catch {
+    return fallback(key, limit, windowMs);
+  }
+}
+
+/** Read the counter without counting an attempt — used to refuse before expensive work. */
+export async function peekDurable(key: string, limit: number, windowMs: number): Promise<RateLimitResult> {
+  const secs = windowMs / 1000;
+  try {
+    const rows = await prisma.$queryRaw<Row[]>`
+      SELECT "count", EXTRACT(EPOCH FROM ("windowStart" + make_interval(secs => ${secs}::double precision) - now()))::float8 AS retry
+      FROM rate_limits
+      WHERE "key" = ${hashKey(key)} AND "windowStart" > now() - make_interval(secs => ${secs}::double precision)`;
+    const row = rows[0];
+    if (!row) return { ok: true, retryAfterSec: 0 };
+    return row.count >= limit
+      ? { ok: false, retryAfterSec: Math.max(1, Math.ceil(row.retry)) }
+      : { ok: true, retryAfterSec: 0 };
+  } catch {
+    return { ok: true, retryAfterSec: 0 };
+  }
+}

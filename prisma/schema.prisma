@@ -1414,3 +1414,13 @@ model AudioUpload {
   @@index([expiresAt])
   @@map("audio_uploads")
 }
+
+/// Fixed-window counters shared by every serverless instance. `key` is a SHA-256 hash, never a raw IP/email.
+model RateLimit {
+  key         String   @id
+  count       Int
+  windowStart DateTime @default(now())
+
+  @@index([windowStart])
+  @@map("rate_limits")
+}

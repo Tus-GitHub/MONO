@@ -49,6 +49,8 @@ function sniffImageType(b: Buffer): string | null {
  * `Origin` outright.
  */
 function assertSameOrigin(request: Request): void {
+  // Browsers label every request; a cross-site one is refused even when `Origin` was stripped.
+  if (request.headers.get("sec-fetch-site") === "cross-site") throw new ValidationError("Cross-origin upload refused.");
   const origin = request.headers.get("origin");
   if (!origin) return; // some legitimate clients omit it; SameSite still protects
   let originHost: string;
@@ -69,6 +71,12 @@ export async function readImageUpload(request: Request): Promise<ReadImage> {
 
   const limited = await checkRateLimit("upload", 40, 5 * MINUTE);
   if (limited) throw new ValidationError(limited);
+
+  // Refuse an oversized body before buffering it (multipart overhead gets a small allowance).
+  const declared = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > IMAGE_UPLOAD.maxBytes + 64 * 1024) {
+    throw new ValidationError(`That image is over ${Math.round(IMAGE_UPLOAD.maxBytes / 1024 / 1024)} MB.`);
+  }
 
   let form: FormData;
   try {

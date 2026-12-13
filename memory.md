@@ -1,3 +1,6 @@
+## Security audit fixes (2026-12-14) — UNPUBLISHED, tests/lint/build pass
+Audit found no P0. Fixed locally: **P1** Google sign-in no longer links into an unverified password account without destroying that account's password, sessions, reset tokens and push devices (`src/lib/auth/oauth/google.ts`, test `google.test.ts`). **P2** shared PostgreSQL rate limiter (`src/lib/security/durable-limit.ts`, table `rate_limits` via migration `20261214000000_durable_rate_limits`, keys SHA-256 hashed, falls back to in-memory if DB is down); `checkRateLimit` now uses it; per-account failed-login throttle (10 per 15 min) in `authenticate`. **P3** uploads refuse `Sec-Fetch-Site: cross-site` and oversized Content-Length before buffering; per-user limits on place search and location lookup. Not done (deliberate): zod 4/Prisma 7 major upgrades (npm audit highs, low reach), nonce-based CSP, session idle timeout. Tradeoff: per-account throttle lets an attacker delay a victim's login up to 15 min. Migration must deploy before the new code runs against production (vercel-build migrates first). Verified: SQL on a throwaway local Postgres 17, 682 tests, eslint, build.
+
 ## UI Polish, Instant Navigation & Security Hardening (2026-11-18 – 2026-11-19) — LIVE
 Published `eb0ddad`, `3d780a7`, `57d7ceb`, and `da17433` to `origin/main` (`https://amor-together.vercel.app`).
 - **UI & Flow (`eb0ddad`):** Added responsive hero date/chat preview on landing page, gradient couple home header with quick actions, 3-step `StoryStartsHere` onboarding card, tinted `CoupleStats` tiles, editorial memory quote styling, floating anniversary badge on `CoupleProfileHeader`, and top photo scrim on `UpcomingDateCard`. Fixed `PendingReviewBanner` (`/dates/history?filter=to-review` + `needsReview` filter), `StickyBar` desktop gutters (`lg:-mx-8 lg:px-8`), `DatesNav` 44px touch targets, `MonthCalendar` desktop/mobile cell sizing, `TabsList` `ResizeObserver`, and PWA `shortcuts` + explicit `icons` metadata.
@@ -140,7 +143,7 @@ User explicitly requested complete implementation and production deployment: pol
 
 # Project Memory — MONO
 
-Last updated: 2026-12-14 (speed fixes 1-3 written, unpublished; pooled-URL switch is a Vercel step for the user)
+Last updated: 2026-12-14 (security audit fixes, unpublished; speed work published as 403d64c)
 
 
 

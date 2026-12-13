@@ -9,6 +9,8 @@ import { serializable } from "@/lib/db/serializable";
 import { sendPasswordResetEmail } from "@/lib/email";
 import { AuthenticationError, ValidationError } from "@/lib/errors";
 import { randomToken, sha256 } from "@/lib/utils/crypto";
+import { consumeDurable, peekDurable } from "@/lib/security/durable-limit";
+import { retryMessage } from "@/lib/security/rate-limit";
 import { capabilityState } from "@/lib/state/access";
 import { emailRegisteredError } from "@/server/services/email-availability-service";
 import { assertEmailCanRegister, resolveLoginEmail } from "@/lib/auth/registration-policy";
@@ -50,14 +52,26 @@ export async function registerUser(input: RegisterInput): Promise<AuthedUser> {
   }
 }
 
+/** Failed sign-ins allowed per account per window, whichever IP they come from. */
+const ACCOUNT_FAILURE_LIMIT = 10;
+const ACCOUNT_FAILURE_WINDOW_MS = 15 * 60_000;
+
 export async function authenticate(input: LoginInput): Promise<AuthedUser> {
+  const email = await resolveLoginEmail(input.email);
+  // Per-account throttle on top of the per-IP limit: a guesser rotating IPs or serverless
+  // instances still hits one shared counter. Only failures count, and the refusal is generic.
+  const throttleKey = `login-failures:${email}`;
+  const gate = await peekDurable(throttleKey, ACCOUNT_FAILURE_LIMIT, ACCOUNT_FAILURE_WINDOW_MS);
+  if (!gate.ok) throw new AuthenticationError(retryMessage(gate.retryAfterSec));
+
   const user = await prisma.user.findFirst({
-    where: { email: await resolveLoginEmail(input.email), deletedAt: null, blockedAt: null },
+    where: { email, deletedAt: null, blockedAt: null },
     select: { id: true, email: true, name: true, tokenVersion: true, passwordHash: true },
   });
 
   const ok = await verifyPassword(input.password, user?.passwordHash);
   if (!user || !ok) {
+    await consumeDurable(throttleKey, ACCOUNT_FAILURE_LIMIT, ACCOUNT_FAILURE_WINDOW_MS);
     // One message for both cases — don't reveal whether the email exists.
     throw new AuthenticationError("Incorrect email or password.");
   }

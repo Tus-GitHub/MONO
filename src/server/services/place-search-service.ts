@@ -7,6 +7,7 @@ import type { VenuePhoto } from "@/lib/places/venue-photo";
 import { PlaceCategory, RevisitChoice } from "@prisma/client";
 
 import { requireCoupleContext } from "@/lib/authz";
+import { rateLimit } from "@/lib/security/rate-limit";
 import { prisma } from "@/lib/db/prisma";
 import { getExternalPlaceProvider } from "@/lib/places";
 import { getPlaceHistoryMap, score10 } from "@/server/services/place-history";
@@ -64,7 +65,8 @@ export async function searchPlaces(options: Options = {}): Promise<PlaceSearchRe
 export interface PlaceSearchPage { results: PlaceSearchResult[]; nextCursor: string | null }
 
 export async function searchPlacesPage(options: Options = {}): Promise<PlaceSearchPage> {
-  const { couple } = await requireCoupleContext();
+  const { couple, user } = await requireCoupleContext();
+  if (!rateLimit(`place-search:${user.id}`, 90, 60_000).ok) throw new AppError("rate_limited", "Too many searches. Try again shortly.", 429);
   const radiusKm = venueRadius(options.radiusKm);
   const limit = Math.min(options.limit ?? 24, 40);
   const text = options.text?.trim() || undefined;

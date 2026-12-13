@@ -89,8 +89,20 @@ export async function upsertUserFromOAuthProfile(profile: OAuthProfile) {
     }
 
     await tx.$queryRaw`SELECT "id" FROM "users" WHERE "id" = ${user.id} FOR UPDATE`;
-    const current = await tx.user.findUniqueOrThrow({ where: { id: user.id } });
+    let current = await tx.user.findUniqueOrThrow({ where: { id: user.id } });
     if (current.deletedAt || current.blockedAt) throw new AuthenticationError("This account is unavailable.");
+    if (!current.emailVerified) {
+      // Pre-registration takeover guard: nobody proved they own this mailbox, so whoever created
+      // the password account may be an impostor. Google has verified the email, so the real owner
+      // now claims the account; every credential and session the impostor holds is destroyed.
+      current = await tx.user.update({
+        where: { id: current.id },
+        data: { emailVerified: new Date(), passwordHash: null, tokenVersion: { increment: 1 } },
+      });
+      await tx.authSession.updateMany({ where: { userId: current.id, revokedAt: null }, data: { revokedAt: new Date() } });
+      await tx.passwordResetToken.deleteMany({ where: { userId: current.id } });
+      await tx.pushSubscription.deleteMany({ where: { userId: current.id } });
+    }
     await tx.account.create({
       data: {
         userId: user.id,

@@ -1,11 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { requireCoupleContext } from "@/lib/authz";
+import { rateLimit } from "@/lib/security/rate-limit";
 import { PhotonPlacesProvider } from "@/lib/places/photon-provider";
 import { togetherError, togetherJSON } from "@/server/services/together-http";
 const provider = new PhotonPlacesProvider();
 export async function GET(request: NextRequest) {
   try {
-    await requireCoupleContext();
+    const { user } = await requireCoupleContext();
+    if (!rateLimit(`place-locations:${user.id}`, 60, 60_000).ok) return NextResponse.json({ error: "Too many searches. Try again shortly." }, { status: 429, headers: { "Cache-Control": "private, no-store" } });
     const params = request.nextUrl.searchParams;
     if (params.has("lat") || params.has("lng")) {
       const latitude = Number(params.get("lat")), longitude = Number(params.get("lng"));
