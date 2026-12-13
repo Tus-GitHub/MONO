@@ -3,7 +3,7 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { requireUserOrRedirect } from "@/lib/auth/guards";
 
-import { getCoupleContext, type CoupleContext } from "@/lib/authz/couple";
+import { getCoupleContext, getCoupleContextForRender, type CoupleContext } from "@/lib/authz/couple";
 
 /**
  * Server Component guard: return the couple context or send the user to onboarding.
@@ -13,7 +13,7 @@ export async function requireCoupleOrOnboard(
   onboardingPath = "/onboarding",
 ): Promise<CoupleContext> {
   await requireUserOrRedirect();
-  const context = await getCoupleContext();
+  const context = await getCoupleContextForRender();
   if (!context) redirect(onboardingPath);
   return context;
 }

@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import type { Couple, CoupleMember } from "@prisma/client";
 import { CoupleMemberStatus, CoupleStatus } from "@prisma/client";
 
@@ -46,6 +47,15 @@ export async function getCoupleContext(): Promise<CoupleContext | null> {
   const { couple, ...rest } = membership;
   return { user, couple, membership: rest };
 }
+
+/**
+ * Render-only variant of `getCoupleContext`, memoized per request with `React.cache` so the app
+ * layout and the page it wraps share one membership query instead of running it twice.
+ * Use it ONLY from Server Components (layouts/pages). Server actions, route handlers and services
+ * must keep calling `getCoupleContext` / `requireCoupleContext`, because they can change couple
+ * membership and must never read a memoized value.
+ */
+export const getCoupleContextForRender = cache(getCoupleContext);
 
 /** Like `getCoupleContext` but throws `CoupleRequiredError` when there is no couple. */
 export async function requireCoupleContext(): Promise<CoupleContext> {

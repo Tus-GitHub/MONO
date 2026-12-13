@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Project History Rule
+- **Always read `HISTORY.md`** at the start of a new chat and before designing or implementing any new feature.
+- **Update `HISTORY.md`** (and `memory.md` for detailed notes) whenever a feature or fix is completed.

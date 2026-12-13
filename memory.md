@@ -1,3 +1,10 @@
+## UI Polish, Instant Navigation & Security Hardening (2026-11-18 – 2026-11-19) — LIVE
+Published `eb0ddad`, `3d780a7`, `57d7ceb`, and `da17433` to `origin/main` (`https://amor-together.vercel.app`).
+- **UI & Flow (`eb0ddad`):** Added responsive hero date/chat preview on landing page, gradient couple home header with quick actions, 3-step `StoryStartsHere` onboarding card, tinted `CoupleStats` tiles, editorial memory quote styling, floating anniversary badge on `CoupleProfileHeader`, and top photo scrim on `UpcomingDateCard`. Fixed `PendingReviewBanner` (`/dates/history?filter=to-review` + `needsReview` filter), `StickyBar` desktop gutters (`lg:-mx-8 lg:px-8`), `DatesNav` 44px touch targets, `MonthCalendar` desktop/mobile cell sizing, `TabsList` `ResizeObserver`, and PWA `shortcuts` + explicit `icons` metadata.
+- **Instant Tab Transitions (`3d780a7`, `57d7ceb`):** Added `loading.tsx` skeletons for `/memories`, `/dates`, `/games`, `/settings`, and `/chat`, plus `prefetch` on `MemoriesNav` and `DatesNav`.
+- **Security Hardening (`da17433`):** Set `poweredByHeader: false` and `productionBrowserSourceMaps: false` in `next.config.ts`; audited production dependencies.
+- **Verification:** `npm run typecheck`, `npm run build` (110 routes), and `npm test` (103 files, 672 tests) passed.
+
 ## Personal soundtrack, game chat and movable calls (2026-11-16) — LIVE AND VERIFIED
 Published c222316d815edcb4f5fc7f6df2ae2ebcdb16bc2f; push succeeded. Production dpl_2SB1AKTtsUnVsxF6E8ZJLNGRVsHm is READY at https://mono-kappa-beryl.vercel.app. Saved per-user volume/playlist/order/repeat, quieter gain, additive multi-song admin library (10 MB each), direct transient game chat with reconnect, draggable mini calls, optional browser PiP and win/loss/draw art are live. Local: 26 unit, 6 database, 22 browser groups; build/lint/TypeScript pass. Live: 3 music and 8 game groups (live-96670b54b8c6), then 7 call groups (live-8c570ef92481) passed with actual synthetic-media RTP and live mic tracks in both directions. All eight disposable accounts and their spaces were removed; existing songs/customer data unchanged. A test-only input replacement race was corrected before the successful targeted call rerun. Health200/database up, error/fatal logs empty. Physical phones and OS background/audio-routing guarantees are not claimed. Details: docs/reports/playlists-games-calls-2026-11-16.md.
 
@@ -133,7 +140,7 @@ User explicitly requested complete implementation and production deployment: pol
 
 # Project Memory — MONO
 
-Last updated: 2026-11-17 (permanent Chat reset live; security PDF and handbook updated in C:/my/Documentation)
+Last updated: 2026-12-14 (speed fixes 1-3 written, unpublished; pooled-URL switch is a Vercel step for the user)
 
 
 
@@ -380,6 +387,9 @@ components. Business rules never live only in React components — they live in
   reminder worker activation and the remaining provider credentials).
 
 ### Done
+
+- **Speed fixes 2-3 — idle poll back-off and opt-in timing logs (2026-12-14)** — `CoupleSync` now polls every 15 s (was 5 s) after 60 s with no pointer/key/touch activity; any interaction or returning to the tab restores 5 s and polls at once. New `src/lib/perf/timing.ts` (`timed`) logs only a label and milliseconds when `MONO_PERF_LOG=1` (off by default), used for `layout.onboarding`, `layout.couple`, `layout.shell-queries` and `api.couple-updates`. `tsc --noEmit` passes; tests/lint/build/browser not run. NOT published.
+- **Speed fix 1 — fewer database round trips per page (2026-12-14)** — `getCoupleContextForRender` (React `cache`, Server Components only) added in `src/lib/authz/couple.ts`; `(app)/layout.tsx` now starts the couple lookup in parallel with `requireOnboarded`; `requireCoupleOrOnboard` (pages only) uses the cached version so layout and page share one query. Actions, routes and services still use the uncached `getCoupleContext`. No UI change. `tsc --noEmit` passes. NOT yet verified: unit tests, lint, build, browser (the device shell is Linux with Windows `node_modules`, so vitest/next build cannot run there). NOT published.
 - **Permanent old-chat reset and updated guides (2026-11-17) — DONE:** Published 0a2ccea88c1dbfacc97a0aa18c9a939335a02eb0; main push succeeded. Vercel dpl_5ofEBXtk7FBiyQXGddEtrNjtbMF3 is READY at https://amor-together.vercel.app. Both email OTPs plus explicit consent now permanently remove prior Chat only; video files use durable scoped cleanup. Other app data stays intact. Production retained 6 users, 3 couples and 54 messages; no real reset ran. Existing five-page PDF and 67-page AMOR handbook were updated in place in C:/my/Documentation with their original filenames and verified after copying. Report: docs/reports/permanent-chat-reset-2026-11-17.md.
 - **Old chat after reset clarification (2026-11-17):** Explained that reset opens an empty active conversation showing only new messages. Previous ciphertext is retained separately and the replacement key cannot decrypt it. Recovery is impossible when the original code and every saved device key are gone; email OTPs authorize reset, not decryption. No code, key, account or production data changes.
 - **Chat reset with both email OTPs (2026-11-17):** Live code 9562f61; both mailbox codes and consent required together, fresh browser-generated shared key, old ciphertext isolated, both Chat screens relocked, other couple data preserved. Two-partner localhost flow and production health/UI/API guards verified; no real chats reset. Approved Neon test branch deleted.
@@ -1928,6 +1938,29 @@ components. Business rules never live only in React components — they live in
   in `(app)/layout`, switcher in `/settings` (`<PreferencesForm>`).
 
 ## Task Log
+
+### 2026-12-14 — Speed fixes 2-3 and pooled-URL readiness — DONE (unpublished)
+- Edited `src/components/system/couple-sync.tsx` (idle back-off), `src/app/(app)/layout.tsx` and `src/app/api/couple/updates/route.ts` (timing wrappers), new `src/lib/perf/timing.ts`.
+- Pooled Neon URL: code audit found only `pg_advisory_xact_lock` (transaction-scoped, safe with transaction pooling) and no session-level SET/LISTEN/temp tables. `scripts/migrate-deploy.mjs` already runs migrations on a direct URL (`DIRECT_DATABASE_URL`, or derived from the `-pooler` host). Switching is a Vercel environment change by the user: set `DIRECT_DATABASE_URL` first, redeploy, then point `DATABASE_URL` at the pooled string, redeploy, compare with `MONO_PERF_LOG=1`. No code or secrets changed; `.env*` files not opened.
+- Run `npm test` and `npm run build` on Windows before `publish`.
+
+### 2026-12-14 — Speed fix 1: fewer serial database round trips — DONE (unpublished)
+- Changed `src/lib/authz/couple.ts` (new `getCoupleContextForRender`), `src/lib/authz/index.ts` (export), `src/lib/authz/guards.ts` (`requireCoupleOrOnboard` uses it), `src/app/(app)/layout.tsx` (couple lookup runs alongside the onboarding guard).
+- Why only render-side: a memoized couple context inside server actions could return stale or null membership right after onboarding/leave/create, so services and actions are deliberately untouched.
+- Checked: `tsc --noEmit` clean. Not run: vitest, eslint (timed out on the mounted drive), `npm run build`, browser. Run `npm test` and `npm run build` on the Windows machine before `publish`.
+- Still proposed, not done (need the user's go-ahead): poll `/api/couple/updates` less often or back off when idle; Neon pooled runtime URL (Vercel env change, user-side) with direct URL kept for migrations; timing logs to measure before/after.
+
+### 2026-12-14 — Slow-response diagnosis (read-only) — DONE
+- User reported the app responds slowly and asked for it as top priority. No code, schema or deployment changed; nothing committed or pushed. Live timing was not possible (the device shell has no internet), so causes below are from reading code, not measurements.
+- Per-navigation cost: `src/app/(app)/layout.tsx` runs `requireOnboarded` then `requireCoupleContext` and 4 more queries on every page. `getCurrentUser` and `requireOnboarded` use React `cache()`, but `getCoupleContext` (`src/lib/authz/couple.ts`) does not, so it can repeat within one request.
+- `CoupleSync` polls `/api/couple/updates` every 5 s per open tab; each poll runs session + couple + revision queries and keeps the database awake. `router.refresh()` re-renders layout and page.
+- Database: runtime uses Neon direct (unpooled) URL, `verify-full` TLS, pool max 5; every cold serverless instance pays connect + TLS, and Neon auto-suspend adds cold starts (DEPLOY.md section 3). Prisma client is wrapped by the private-data extension (`src/lib/privacy/prisma-extension.ts`); its cost is unmeasured.
+- Proposed fixes, awaiting the user's choice: cache `getCoupleContext`; slow or cheapen the sync poll; pooled runtime URL with a separate direct migration URL (`scripts/migrate-deploy.mjs` already honours `DIRECT_DATABASE_URL`); add timing logs and measure before and after.
+
+### 2026-12-14 — Project set up as its own workspace folder — DONE
+- No application code, schema, UI or deployment changed. User connected `C:\my\projects\k\Date_Calendar` as its own folder so this project's `CLAUDE.md`, `AGENTS.md`, `HISTORY.md` and this file load on their own.
+- Read `CLAUDE.md`, `AGENTS.md`, `HISTORY.md` and `/publish` before anything else. `.env*` files were not opened.
+- Sibling projects handled separately in their own folders: QuestMart (new `CLAUDE.md` created in `QuestMart/questmart`, using its README and documentation as memory) and Travel_Agent (existing rules unchanged).
 
 ### 2026-11-17 — Chat deletion release verification and radius explanation — DONE
 

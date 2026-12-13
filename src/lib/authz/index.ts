@@ -4,6 +4,7 @@
  */
 export {
   getCoupleContext,
+  getCoupleContextForRender,
   requireCoupleContext,
   requireCoupleMembership,
   authorizeDate,
