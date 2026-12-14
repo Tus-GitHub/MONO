@@ -6,6 +6,7 @@ import { ZodError } from "zod";
 import { AppError, ValidationError, isAppError } from "@/lib/errors";
 import { MINUTE, checkRateLimit } from "@/lib/security/rate-limit";
 import { IMAGE_UPLOAD, validateImageUpload } from "@/lib/storage";
+import { reportError, reportWarn } from "@/lib/logging/app-log";
 
 export interface ReadImage {
   filename: string;
@@ -51,7 +52,7 @@ function sniffImageType(b: Buffer): string | null {
 function assertSameOrigin(request: Request): void {
   // Browsers label every request; a cross-site one is refused even when `Origin` was stripped.
   if (request.headers.get("sec-fetch-site") === "cross-site") {
-    console.warn("[upload] refused a cross-site request");
+    reportWarn("upload", "refused a cross-site request");
     throw new ValidationError("Cross-origin upload refused.");
   }
   const origin = request.headers.get("origin");
@@ -78,7 +79,7 @@ export async function readImageUpload(request: Request): Promise<ReadImage> {
   // Refuse an oversized body before buffering it (multipart overhead gets a small allowance).
   const declared = Number(request.headers.get("content-length"));
   if (Number.isFinite(declared) && declared > IMAGE_UPLOAD.maxBytes + 64 * 1024) {
-    console.warn(`[upload] refused an oversized body (${declared} bytes declared)`);
+    reportWarn("upload", `refused an oversized body (${declared} bytes declared)`);
     throw new ValidationError(`That image is over ${Math.round(IMAGE_UPLOAD.maxBytes / 1024 / 1024)} MB.`);
   }
 
@@ -121,6 +122,6 @@ export function uploadErrorResponse(error: unknown): NextResponse {
   if (error instanceof ZodError) {
     return NextResponse.json({ error: "That request was malformed." }, { status: 400 });
   }
-  console.error("[upload] unhandled error:", error);
+  reportError("upload", "unhandled error:", error);
   return NextResponse.json({ error: "Upload failed. Try again." }, { status: 500 });
 }

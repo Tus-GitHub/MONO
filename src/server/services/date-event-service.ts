@@ -3,6 +3,7 @@ import "server-only";
 import { DateEventKind, Prisma } from "@prisma/client";
 
 import { prisma } from "@/lib/db/prisma";
+import { reportError } from "@/lib/logging/app-log";
 
 /** Append a change to a date's collaboration log. Best-effort — never fails a mutation. */
 export async function logDateEvent(
@@ -17,7 +18,7 @@ export async function logDateEvent(
       data: { dateId, actorId, kind, summary, meta: meta ?? Prisma.DbNull },
     });
   } catch (error) {
-    console.error("[date-event] log failed:", error);
+    reportError("date-event", "log failed:", error);
   }
 }
 

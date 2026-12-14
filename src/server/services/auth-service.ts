@@ -10,6 +10,7 @@ import { sendPasswordResetEmail } from "@/lib/email";
 import { AuthenticationError, ValidationError } from "@/lib/errors";
 import { randomToken, sha256 } from "@/lib/utils/crypto";
 import { consumeDurable, peekDurable } from "@/lib/security/durable-limit";
+import { reportWarn } from "@/lib/logging/app-log";
 import { retryMessage } from "@/lib/security/rate-limit";
 import { capabilityState } from "@/lib/state/access";
 import { emailRegisteredError } from "@/server/services/email-availability-service";
@@ -63,7 +64,7 @@ export async function authenticate(input: LoginInput): Promise<AuthedUser> {
   const throttleKey = `login-failures:${email}`;
   const gate = await peekDurable(throttleKey, ACCOUNT_FAILURE_LIMIT, ACCOUNT_FAILURE_WINDOW_MS);
   if (!gate.ok) {
-    console.warn(`[auth] sign-in refused: account throttled after repeated failures (retry in ${gate.retryAfterSec}s)`);
+    reportWarn("auth", `sign-in refused: account throttled after repeated failures (retry in ${gate.retryAfterSec}s)`);
     throw new AuthenticationError(retryMessage(gate.retryAfterSec));
   }
 

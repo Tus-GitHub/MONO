@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { requireCoupleContext } from "@/lib/authz";
+import { reportWarn } from "@/lib/logging/app-log";
 import { rateLimit } from "@/lib/security/rate-limit";
 import { PhotonPlacesProvider } from "@/lib/places/photon-provider";
 import { togetherError, togetherJSON } from "@/server/services/together-http";
@@ -8,7 +9,7 @@ export async function GET(request: NextRequest) {
   try {
     const { user } = await requireCoupleContext();
     if (!rateLimit(`place-locations:${user.id}`, 60, 60_000).ok) {
-      console.warn("[places] location lookup rate limit reached for a user");
+      reportWarn("places", "location lookup rate limit reached for a user");
       return NextResponse.json({ error: "Too many searches. Try again shortly." }, { status: 429, headers: { "Cache-Control": "private, no-store" } });
     }
     const params = request.nextUrl.searchParams;

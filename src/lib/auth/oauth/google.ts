@@ -6,6 +6,7 @@ import { env, googleOAuthConfigured } from "@/config/env";
 import { serializable } from "@/lib/db/serializable";
 import { AuthenticationError } from "@/lib/errors";
 import { assertEmailCanRegister } from "@/lib/auth/registration-policy";
+import { reportWarn } from "@/lib/logging/app-log";
 
 /**
  * Google sign-in — architecture seam.
@@ -102,7 +103,7 @@ export async function upsertUserFromOAuthProfile(profile: OAuthProfile) {
       await tx.authSession.updateMany({ where: { userId: current.id, revokedAt: null }, data: { revokedAt: new Date() } });
       await tx.passwordResetToken.deleteMany({ where: { userId: current.id } });
       await tx.pushSubscription.deleteMany({ where: { userId: current.id } });
-      console.warn("[auth] unverified password account claimed through Google; its password, sessions and reset tokens were revoked");
+      reportWarn("auth", "unverified password account claimed through Google; its password, sessions and reset tokens were revoked");
     }
     await tx.account.create({
       data: {

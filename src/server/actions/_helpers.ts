@@ -5,6 +5,7 @@ import { ZodError } from "zod";
 import { AppError, ValidationError } from "@/lib/errors";
 import { errorState, type ActionState } from "@/lib/utils/result";
 import { toFieldErrors } from "@/lib/validation/common";
+import { reportError } from "@/lib/logging/app-log";
 
 /**
  * Shared helpers for server actions. This file has no `"use server"` directive on purpose —
@@ -22,7 +23,7 @@ export function toActionError(error: unknown): ActionState {
   if (error instanceof AppError) {
     return errorState(error.message);
   }
-  console.error("[action] unhandled error:", error);
+  reportError("action", "unhandled error:", error);
   return errorState("Something went wrong. Please try again.");
 }
 

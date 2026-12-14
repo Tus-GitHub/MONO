@@ -23,7 +23,7 @@ it("never stores the raw key (no IP or email in the database)", async () => {
 });
 
 it("falls back to the in-memory limiter when the database is unreachable, and says so once", async () => {
-  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  const warn = vi.spyOn(console, "error").mockImplementation(() => {});
   mocks.query.mockRejectedValue(new Error("db down"));
   expect((await consumeDurable("fallback-key", 2, 60_000)).ok).toBe(true);
   expect((await consumeDurable("fallback-key", 2, 60_000)).ok).toBe(true);

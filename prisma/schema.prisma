@@ -1424,3 +1424,22 @@ model RateLimit {
   @@index([windowStart])
   @@map("rate_limits")
 }
+
+/// Redacted, de-duplicated operational log shown in the admin "Logs" view. Never holds PII.
+model AppLog {
+  id          String   @id
+  fingerprint String   @unique
+  level       String // INFO | WARN | ERROR
+  source      String
+  message     String
+  detail      String?
+  route       String?
+  count       Int      @default(1)
+  firstSeenAt DateTime @default(now())
+  lastSeenAt  DateTime @default(now())
+
+  @@index([lastSeenAt])
+  @@index([level, lastSeenAt])
+  @@index([source, lastSeenAt])
+  @@map("app_logs")
+}

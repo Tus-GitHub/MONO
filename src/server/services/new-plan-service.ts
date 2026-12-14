@@ -16,6 +16,7 @@ import { notifyPartner } from "./notification-service";
 import { stopTimes } from "@/lib/date/stop-time";
 import { todayYmdInTimeZone } from "@/lib/utils/timezone";
 import { ensureRemindersForDate, ensureUnfinishedPlanReminder } from "./reminder-service";
+import { reportError } from "@/lib/logging/app-log";
 
 /** The new editor performs no writes until this explicit, idempotent Save boundary. */
 export async function saveNewPlan(input: LocalPlan, finalize: boolean, recreationId?: string) {
@@ -138,10 +139,10 @@ async function savePlan(input: LocalPlan, finalize: boolean, { recreationId, edi
     return date;
   });
   try { if (saved.status === DateStatus.DRAFT) await ensureUnfinishedPlanReminder(saved.id); else await ensureRemindersForDate(saved.id); }
-  catch { console.error("[plan] Saved plan reminder setup will need retrying."); }
+  catch { reportError("plan", "Saved plan reminder setup will need retrying."); }
   if (edit && saved.status !== DateStatus.DRAFT) {
     try { await notifyPartner({ coupleId: couple.id, actorId: user.id, type: "DATE_EDITED", title: "Your partner updated a plan", body: input.title, entityType: "Date", entityId: saved.id }); }
-    catch { console.error("[plan] Partner notification will need retrying."); }
+    catch { reportError("plan", "Partner notification will need retrying."); }
   }
   return saved;
 }

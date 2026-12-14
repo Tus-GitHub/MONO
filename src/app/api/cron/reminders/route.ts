@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 
 import { env } from "@/config/env";
 import { dispatchScheduledReminders } from "@/server/services/reminder-scheduler-service";
+import { reportError } from "@/lib/logging/app-log";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,7 +21,7 @@ export async function GET(request: Request) {
     const result = await dispatchScheduledReminders();
     return Response.json(result, { status: result.failedUsers || result.delivery?.failed || result.cleanup?.failed ? 503 : 200, headers });
   } catch (error) {
-    console.error("[reminder-scheduler] run failed:", error);
+    reportError("reminder-scheduler", "run failed:", error);
     return Response.json({ error: "Reminder dispatch failed" }, { status: 503, headers });
   }
 }

@@ -8,6 +8,7 @@ import { ValidationError } from "@/lib/errors";
 import { randomToken, sha256 } from "@/lib/utils/crypto";
 import { resolveLoginEmail } from "@/lib/auth/registration-policy";
 import { privateCrypto } from "@/lib/privacy/server";
+import { reportError } from "@/lib/logging/app-log";
 
 const TOKEN_LIFETIME_MS = 24 * 60 * 60_000;
 const RESEND_COOLDOWN_MS = 60_000;
@@ -52,7 +53,7 @@ export async function sendRegistrationEmails(userId: string): Promise<void> {
     beginEmailVerification(user.email),
   ]);
   outcomes.forEach((outcome, index) => {
-    if (outcome.status === "rejected") console.error(`[email] Registration ${index === 0 ? "welcome" : "verification"} delivery failed; account remains available.`);
+    if (outcome.status === "rejected") reportError("email", `Registration ${index === 0 ? "welcome" : "verification"} delivery failed; account remains available.`);
   });
 }
 

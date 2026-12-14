@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db/prisma";
 import { NOTIFICATION_CATEGORY_OF } from "@/lib/notifications/types";
 import type { NotificationCategory } from "@/lib/notifications/prefs";
 import { enqueueNotification } from "@/server/services/notification-delivery-service";
+import { reportError } from "@/lib/logging/app-log";
 
 export async function getUnreadNotificationCount(userId: string): Promise<number> {
   return prisma.notification.count({ where: { ...visibleNotifications(userId), readAt: null } });
@@ -108,7 +109,7 @@ async function fanOut(params: FanParams, opts: { includeActor: boolean }): Promi
       }, params.coupleId);
     });
   } catch (error) {
-    console.error("[notify] fan-out failed:", error);
+    reportError("notify", "fan-out failed:", error);
   }
 }
 

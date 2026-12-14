@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { env } from "@/config/env";
 import { processStorageCleanup } from "@/server/services/storage-cleanup-service";
+import { reportError } from "@/lib/logging/app-log";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -24,7 +25,7 @@ export async function GET(request: Request) {
     }
     return Response.json(total, { status: total.failed ? 503 : 200, headers });
   } catch {
-    console.error("[chat-cleanup] worker failed; durable jobs remain queued");
+    reportError("chat-cleanup", "worker failed; durable jobs remain queued");
     return Response.json({ error: "Chat file cleanup interrupted" }, { status: 503, headers });
   }
 }

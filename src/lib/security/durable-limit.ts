@@ -3,6 +3,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 
 import { prisma } from "@/lib/db/prisma";
+import { reportError } from "@/lib/logging/app-log";
 import { rateLimit, type RateLimitResult } from "./rate-limit-memory";
 
 /**
@@ -22,7 +23,7 @@ function warnUnavailable(what: string): void {
   const now = Date.now();
   if (now - lastWarnAt < 60_000) return;
   lastWarnAt = now;
-  console.warn(`[ratelimit] shared limiter unavailable (${what}); ${what === "consume" ? "using the per-instance fallback" : "allowing the attempt"}. Check the rate_limits table and migrations.`);
+  reportError("ratelimit", `shared limiter unavailable (${what}); ${what === "consume" ? "using the per-instance fallback" : "allowing the attempt"}. Check the rate_limits table and migrations.`);
 }
 
 function fallback(key: string, limit: number, windowMs: number): RateLimitResult {

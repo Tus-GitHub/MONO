@@ -14,6 +14,7 @@ import { RestaurantRatings } from "@/components/admin/restaurant-ratings";
 import { getAdminRestaurantRatings } from "@/server/services/admin-restaurant-ratings";
 import { adminQuerySchema } from "@/lib/validation/moderation";
 import { ArchiveRequests } from "@/components/admin/archive-requests";
+import { AppLogs } from "@/components/admin/app-logs";
 
 export const metadata: Metadata = { title: "AMOR admin", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -26,6 +27,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const params = await searchParams;
   if (adminQuerySchema.parse(params).view === "archives") {
     return <AdminShell activeView="archives"><ArchiveRequests page={params.page} /></AdminShell>;
+  }
+  if (adminQuerySchema.parse(params).view === "logs") {
+    return <AdminShell activeView="logs"><AppLogs params={params} /></AdminShell>;
   }
   if (adminQuerySchema.parse(params).view === "ratings") {
     return <AdminShell activeView="ratings"><RestaurantRatings data={await getAdminRestaurantRatings(params)} /></AdminShell>;

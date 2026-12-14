@@ -2,6 +2,7 @@ import "server-only";
 
 import { headers } from "next/headers";
 
+import { reportWarn } from "@/lib/logging/app-log";
 import { consumeDurable } from "./durable-limit";
 import { rateLimit, type RateLimitResult } from "./rate-limit-memory";
 
@@ -44,7 +45,7 @@ export async function checkRateLimit(
   windowMs: number,
 ): Promise<string | null> {
   const result = await consumeDurable(await clientKey(tag), limit, windowMs);
-  if (!result.ok) console.warn(`[ratelimit] blocked ${tag} (retry in ${result.retryAfterSec}s)`);
+  if (!result.ok) reportWarn("ratelimit", `blocked ${tag} (retry in ${result.retryAfterSec}s)`);
   return result.ok ? null : retryMessage(result.retryAfterSec);
 }
 

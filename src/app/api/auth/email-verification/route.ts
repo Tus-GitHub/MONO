@@ -6,6 +6,7 @@ import { assertSameOrigin, readBoundedJson } from "@/lib/security/request";
 import { checkRateLimit, MINUTE } from "@/lib/security/rate-limit";
 import { errorState, successState } from "@/lib/utils/result";
 import { completeEmailVerification } from "@/server/services/email-verification-service";
+import { reportError } from "@/lib/logging/app-log";
 
 export const dynamic = "force-dynamic";
 const headers = { "Cache-Control": "private, no-store" };
@@ -35,7 +36,7 @@ export async function POST(request: Request) {
     }
     return Response.json(successState(undefined, "You can continue."), { headers });
   } catch (error) {
-    if (!isAppError(error)) console.error("[email] Verification request could not complete.");
+    if (!isAppError(error)) reportError("email", "Verification request could not complete.");
     return Response.json(errorState(isAppError(error) ? error.message : "We couldn't confirm your email right now. Please try again."), {
       status: isAppError(error) ? error.httpStatus : 503, headers,
     });

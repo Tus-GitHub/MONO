@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db/prisma";
 import { dispatchDueRemindersDetailed } from "@/server/services/reminder-service";
 import { processNotificationDeliveries } from "@/server/services/notification-delivery-service";
 import { processStorageCleanup } from "@/server/services/storage-cleanup-service";
+import { reportError } from "@/lib/logging/app-log";
 
 /** Trusted scheduler entry point; user IDs come only from persisted due reminders. */
 export async function dispatchScheduledReminders() {
@@ -28,7 +29,7 @@ export async function dispatchScheduledReminders() {
       if (result.failed > 0) failedUsers++;
     } catch (error) {
       failedUsers += 1;
-      console.error("[reminder-scheduler] dispatch failed:", error);
+      reportError("reminder-scheduler", "dispatch failed:", error);
     }
   }
   const delivery = await processNotificationDeliveries();

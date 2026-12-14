@@ -26,6 +26,7 @@ import { formValues, toActionError } from "@/server/actions/_helpers";
 import { revokeCurrentAuthSession } from "@/server/services/session-service";
 import { sendRegistrationEmails } from "@/server/services/email-verification-service";
 import { rememberInvitation, clearPendingInvitation, validInvitationToken } from "@/lib/auth/pending-invitation";
+import { reportError } from "@/lib/logging/app-log";
 
 const GENERIC_RESET_MESSAGE = "If that email has an account, a reset link is on its way.";
 
@@ -57,7 +58,7 @@ export async function registerAction(
     if (validInvitationToken(invite)) await rememberInvitation(user.id, invite);
     after(async () => {
       try { await sendRegistrationEmails(user.id); }
-      catch { console.error("[email] Registration email delivery failed; account remains available."); }
+      catch { reportError("email", "Registration email delivery failed; account remains available."); }
     });
   } catch (error) {
     return toActionError(error);
@@ -97,14 +98,14 @@ export async function logoutAction(formData?: FormData): Promise<void> {
   const deviceId = cookieStore.get("mono_push_device")?.value;
   let user: Awaited<ReturnType<typeof getCurrentUser>> = null;
   try { user = await getCurrentUser(); }
-  catch { console.error("[logout] current user unavailable"); }
+  catch { reportError("logout", "current user unavailable"); }
   try { await revokeCurrentAuthSession(); }
-  catch { console.error("[logout] session revocation unavailable"); }
+  catch { reportError("logout", "session revocation unavailable"); }
   try {
     if (user) await prisma.pushSubscription.deleteMany({ where: {
       userId: user.id, id: deviceId ?? { startsWith: "legacy_" },
     } });
-  } catch { console.error("[logout] push device unlink unavailable"); }
+  } catch { reportError("logout", "push device unlink unavailable"); }
   cookieStore.delete("mono_push_device");
   await clearPendingInvitation();
   await clearSessionCookie();
@@ -127,7 +128,7 @@ export async function requestPasswordResetAction(
     await beginPasswordReset(parsed.data.email);
   } catch {
     // Keep the same response for unknown accounts and mail outages. Never log reset URLs.
-    console.error("[auth] Password reset delivery failed; check email configuration.");
+    reportError("auth", "Password reset delivery failed; check email configuration.");
   }
 
   return successState(undefined, GENERIC_RESET_MESSAGE);

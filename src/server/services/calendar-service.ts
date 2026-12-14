@@ -8,6 +8,7 @@ import { prisma } from "@/lib/db/prisma";
 import { notifyCouple } from "@/server/services/notification-service";
 import { PHOTO_SELECT, resolveDateCover } from "@/server/services/photo-service";
 import { planTimeToInstant, todayYmdInTimeZone } from "@/lib/utils/timezone";
+import { reportError } from "@/lib/logging/app-log";
 
 const HOUR = 3_600_000;
 
@@ -85,7 +86,7 @@ async function nudgeStaleDates(coupleId: string, timeZone: string): Promise<void
       });
     }
   } catch (error) {
-    console.error("[calendar] stale-date nudge failed:", error);
+    reportError("calendar", "stale-date nudge failed:", error);
   }
 }
 

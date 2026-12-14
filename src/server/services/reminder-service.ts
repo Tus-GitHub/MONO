@@ -12,6 +12,7 @@ import {
 import { REMINDER_CATEGORY_OF } from "@/lib/notifications/types";
 import { formatWallDate, formatWallTime } from "@/lib/utils/format";
 import { planTimeToInstant, zonedTimeToUtc } from "@/lib/utils/timezone";
+import { reportError } from "@/lib/logging/app-log";
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -397,7 +398,7 @@ export async function dispatchDueRemindersDetailed(userId: string) {
       delivered += 1;
     } catch (error) {
       failed += 1;
-      console.error("[reminder] dispatch failed:", error);
+      reportError("reminder", "dispatch failed:", error);
     }
   }
   return { delivered, failed };

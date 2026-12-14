@@ -20,6 +20,7 @@ import {
 } from "@/server/services/recommendation-service";
 import { dispatchDueReminders } from "@/server/services/reminder-service";
 import { planTimeToInstant } from "@/lib/utils/timezone";
+import { reportError } from "@/lib/logging/app-log";
 
 /** A section either loaded, or it didn't — so one failing query never blanks the whole page. */
 export type Section<T> = { ok: true; value: T } | { ok: false };
@@ -28,7 +29,7 @@ async function section<T>(fn: () => Promise<T>): Promise<Section<T>> {
   try {
     return { ok: true, value: await fn() };
   } catch (error) {
-    console.error("[home] section failed:", error);
+    reportError("home", "section failed:", error);
     return { ok: false };
   }
 }
