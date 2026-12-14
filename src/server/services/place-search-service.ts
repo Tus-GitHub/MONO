@@ -66,7 +66,10 @@ interface PlaceSearchPage { results: PlaceSearchResult[]; nextCursor: string | n
 
 export async function searchPlacesPage(options: Options = {}): Promise<PlaceSearchPage> {
   const { couple, user } = await requireCoupleContext();
-  if (!rateLimit(`place-search:${user.id}`, 90, 60_000).ok) throw new AppError("rate_limited", "Too many searches. Try again shortly.", 429);
+  if (!rateLimit(`place-search:${user.id}`, 90, 60_000).ok) {
+    console.warn("[places] search rate limit reached for a user");
+    throw new AppError("rate_limited", "Too many searches. Try again shortly.", 429);
+  }
   const radiusKm = venueRadius(options.radiusKm);
   const limit = Math.min(options.limit ?? 24, 40);
   const text = options.text?.trim() || undefined;

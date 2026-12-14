@@ -44,6 +44,7 @@ export async function checkRateLimit(
   windowMs: number,
 ): Promise<string | null> {
   const result = await consumeDurable(await clientKey(tag), limit, windowMs);
+  if (!result.ok) console.warn(`[ratelimit] blocked ${tag} (retry in ${result.retryAfterSec}s)`);
   return result.ok ? null : retryMessage(result.retryAfterSec);
 }
 

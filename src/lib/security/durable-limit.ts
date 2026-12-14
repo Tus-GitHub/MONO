@@ -16,6 +16,15 @@ const hashKey = (key: string) => createHash("sha256").update(key).digest("hex");
 
 interface Row { count: number; retry: number }
 
+let lastWarnAt = 0;
+/** Operators need to know the shared limiter is down, but not once per request. */
+function warnUnavailable(what: string): void {
+  const now = Date.now();
+  if (now - lastWarnAt < 60_000) return;
+  lastWarnAt = now;
+  console.warn(`[ratelimit] shared limiter unavailable (${what}); ${what === "consume" ? "using the per-instance fallback" : "allowing the attempt"}. Check the rate_limits table and migrations.`);
+}
+
 function fallback(key: string, limit: number, windowMs: number): RateLimitResult {
   return rateLimit(key, limit, windowMs);
 }
@@ -41,6 +50,7 @@ export async function consumeDurable(key: string, limit: number, windowMs: numbe
     if (Math.random() < 0.01) void prisma.$executeRaw`DELETE FROM rate_limits WHERE "windowStart" < now() - interval '1 day'`.catch(() => {});
     return toResult(rows[0], limit, windowMs);
   } catch {
+    warnUnavailable("consume");
     return fallback(key, limit, windowMs);
   }
 }
@@ -59,6 +69,7 @@ export async function peekDurable(key: string, limit: number, windowMs: number):
       ? { ok: false, retryAfterSec: Math.max(1, Math.ceil(row.retry)) }
       : { ok: true, retryAfterSec: 0 };
   } catch {
+    warnUnavailable("peek");
     return { ok: true, retryAfterSec: 0 };
   }
 }

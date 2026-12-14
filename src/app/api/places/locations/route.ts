@@ -7,7 +7,10 @@ const provider = new PhotonPlacesProvider();
 export async function GET(request: NextRequest) {
   try {
     const { user } = await requireCoupleContext();
-    if (!rateLimit(`place-locations:${user.id}`, 60, 60_000).ok) return NextResponse.json({ error: "Too many searches. Try again shortly." }, { status: 429, headers: { "Cache-Control": "private, no-store" } });
+    if (!rateLimit(`place-locations:${user.id}`, 60, 60_000).ok) {
+      console.warn("[places] location lookup rate limit reached for a user");
+      return NextResponse.json({ error: "Too many searches. Try again shortly." }, { status: 429, headers: { "Cache-Control": "private, no-store" } });
+    }
     const params = request.nextUrl.searchParams;
     if (params.has("lat") || params.has("lng")) {
       const latitude = Number(params.get("lat")), longitude = Number(params.get("lng"));

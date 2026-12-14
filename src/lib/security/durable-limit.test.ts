@@ -22,11 +22,16 @@ it("never stores the raw key (no IP or email in the database)", async () => {
   expect(sent).toMatch(/[0-9a-f]{64}/);
 });
 
-it("falls back to the in-memory limiter when the database is unreachable", async () => {
+it("falls back to the in-memory limiter when the database is unreachable, and says so once", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
   mocks.query.mockRejectedValue(new Error("db down"));
   expect((await consumeDurable("fallback-key", 2, 60_000)).ok).toBe(true);
   expect((await consumeDurable("fallback-key", 2, 60_000)).ok).toBe(true);
   expect((await consumeDurable("fallback-key", 2, 60_000)).ok).toBe(false);
+  expect(warn).toHaveBeenCalledTimes(1);
+  expect(String(warn.mock.calls[0][0])).toContain("[ratelimit] shared limiter unavailable");
+  expect(String(warn.mock.calls[0][0])).not.toContain("fallback-key");
+  warn.mockRestore();
 });
 
 it("peeks without counting and fails open on database errors", async () => {

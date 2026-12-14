@@ -62,7 +62,10 @@ export async function authenticate(input: LoginInput): Promise<AuthedUser> {
   // instances still hits one shared counter. Only failures count, and the refusal is generic.
   const throttleKey = `login-failures:${email}`;
   const gate = await peekDurable(throttleKey, ACCOUNT_FAILURE_LIMIT, ACCOUNT_FAILURE_WINDOW_MS);
-  if (!gate.ok) throw new AuthenticationError(retryMessage(gate.retryAfterSec));
+  if (!gate.ok) {
+    console.warn(`[auth] sign-in refused: account throttled after repeated failures (retry in ${gate.retryAfterSec}s)`);
+    throw new AuthenticationError(retryMessage(gate.retryAfterSec));
+  }
 
   const user = await prisma.user.findFirst({
     where: { email, deletedAt: null, blockedAt: null },

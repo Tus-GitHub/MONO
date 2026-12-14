@@ -19,8 +19,12 @@ beforeEach(() => {
 });
 
 it("refuses before any password work once the account has too many recent failures", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
   mocks.peek.mockResolvedValue({ ok: false, retryAfterSec: 300 });
   await expect(authenticate(input as never)).rejects.toThrow("wait 300");
+  expect(String(warn.mock.calls[0][0])).toContain("[auth] sign-in refused");
+  expect(String(warn.mock.calls[0][0])).not.toContain("example.test");
+  warn.mockRestore();
   expect(mocks.findFirst).not.toHaveBeenCalled();
   expect(mocks.verify).not.toHaveBeenCalled();
 });

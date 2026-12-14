@@ -102,6 +102,7 @@ export async function upsertUserFromOAuthProfile(profile: OAuthProfile) {
       await tx.authSession.updateMany({ where: { userId: current.id, revokedAt: null }, data: { revokedAt: new Date() } });
       await tx.passwordResetToken.deleteMany({ where: { userId: current.id } });
       await tx.pushSubscription.deleteMany({ where: { userId: current.id } });
+      console.warn("[auth] unverified password account claimed through Google; its password, sessions and reset tokens were revoked");
     }
     await tx.account.create({
       data: {

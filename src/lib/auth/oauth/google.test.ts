@@ -26,7 +26,10 @@ it("destroys the password and sessions of an unverified account when the real ma
   mocks.userFindUnique.mockResolvedValue(impostor);
   mocks.userFindOrThrow.mockResolvedValue(impostor);
   mocks.userUpdate.mockResolvedValue({ ...impostor, emailVerified: new Date(), passwordHash: null, tokenVersion: 1 });
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
   const user = await upsertUserFromOAuthProfile(profile);
+  expect(String(warn.mock.calls[0][0])).toContain("[auth] unverified password account claimed");
+  warn.mockRestore();
   expect(mocks.userUpdate).toHaveBeenCalledWith({
     where: { id: "u1" },
     data: { emailVerified: expect.any(Date), passwordHash: null, tokenVersion: { increment: 1 } },
