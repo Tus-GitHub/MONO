@@ -62,7 +62,7 @@ export async function searchPlaces(options: Options = {}): Promise<PlaceSearchRe
   return (await searchPlacesPage(options)).results.slice(0, options.limit ?? 24);
 }
 
-export interface PlaceSearchPage { results: PlaceSearchResult[]; nextCursor: string | null }
+interface PlaceSearchPage { results: PlaceSearchResult[]; nextCursor: string | null }
 
 export async function searchPlacesPage(options: Options = {}): Promise<PlaceSearchPage> {
   const { couple, user } = await requireCoupleContext();

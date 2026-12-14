@@ -1,4 +1,4 @@
-export const CALL_CONTROLS_IDLE_MS = 5_000;
+const CALL_CONTROLS_IDLE_MS = 5_000;
 
 /** A call's UI clock is independent of signaling polls and media playback. */
 export function createCallControls() {

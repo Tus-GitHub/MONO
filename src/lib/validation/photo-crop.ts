@@ -7,4 +7,3 @@ export const cropTargetSchema = z.object({ kind: z.enum(["avatar", "couple", "da
 export const savedCropSchema = z.object({ x: z.number().finite(), y: z.number().finite(), width: z.number().finite(), height: z.number().finite() }).strict()
   .refine((value) => Boolean(readSavedCrop(value)), "Keep the crop inside the photo.");
 export const saveCropSchema = z.object({ target: cropTargetSchema, revision: z.string().min(1).max(100), crop: savedCropSchema.nullable() }).strict();
-export type SavedCropTarget = z.infer<typeof cropTargetSchema>;

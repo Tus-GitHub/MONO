@@ -22,7 +22,7 @@ import type {
 
 const RESET_TOKEN_TTL_MINUTES = 30;
 
-export interface AuthedUser {
+interface AuthedUser {
   id: string;
   email: string;
   name: string;

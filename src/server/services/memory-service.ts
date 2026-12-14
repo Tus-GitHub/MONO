@@ -30,7 +30,7 @@ import { withDateWrite } from "@/server/services/date-write";
 import { ensureMemoryReminder } from "@/server/services/reminder-service";
 
 
-export interface MemoryContext {
+interface MemoryContext {
   dateTitle: string;
   status: DateStatus;
   memorable: boolean;
@@ -186,7 +186,7 @@ async function loadCompleted(): Promise<{
   return { items, milestones };
 }
 
-export interface MemoryHome {
+interface MemoryHome {
   totalCompleted: number;
   memoriesKept: number;
   favoriteMemories: number;
@@ -241,7 +241,7 @@ export interface MemoryTimelineItem extends DateHistoryItem {
   milestones: Milestone[];
 }
 
-export interface MemoryTimelineData {
+interface MemoryTimelineData {
   items: MemoryTimelineItem[];
   totalCompleted: number;
   citiesExplored: string[];
@@ -262,7 +262,7 @@ export async function getMemoryTimeline(): Promise<MemoryTimelineData> {
   };
 }
 
-export interface FavoritePlace {
+interface FavoritePlace {
   id: string;
   name: string;
   city: string | null;
@@ -270,7 +270,7 @@ export interface FavoritePlace {
   visitCount: number;
 }
 
-export interface FavoritesData {
+interface FavoritesData {
   dates: DateHistoryItem[];
   photos: WallPhoto[];
   places: FavoritePlace[];

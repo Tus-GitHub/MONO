@@ -33,7 +33,7 @@ export function categoryBreakdown(
     .sort((a, b) => b.cents - a.cents);
 }
 
-export type BudgetState = "under" | "over" | "on" | "unknown";
+type BudgetState = "under" | "over" | "on" | "unknown";
 
 export interface BudgetDelta {
   plannedCents: number | null;

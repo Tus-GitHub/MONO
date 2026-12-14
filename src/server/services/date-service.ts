@@ -92,19 +92,6 @@ export async function createDate(input: DatePlanInput) {
   });
 }
 
-export async function listDates(params: { status?: DateStatus } = {}) {
-  const { couple } = await requireCoupleContext();
-
-  return prisma.date.findMany({
-    where: { coupleId: couple.id, deletedAt: null, status: params.status },
-    orderBy: [{ scheduledFor: "asc" }, { createdAt: "desc" }],
-    include: {
-      plannedPlace: true,
-      _count: { select: { photos: true, activities: true, reviews: true, expenses: true } },
-    },
-  });
-}
-
 export async function getDateDetail(dateId: string) {
   const { resource, context } = await authorizeDate(dateId);
 

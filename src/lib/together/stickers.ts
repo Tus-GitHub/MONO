@@ -5,10 +5,10 @@ import { togetherFetch } from "./client";
 
 export const STICKER_LIMIT = 256 * 1024;
 export const STICKER_EDGE = 512;
-export const stickerMetadataSchema = z.object({
+const stickerMetadataSchema = z.object({
   type: z.literal("mono.sticker.v1"), id: z.string().uuid(), name: z.string().trim().min(1).max(40),
 }).strict();
-export type StickerMetadata = z.infer<typeof stickerMetadataSchema>;
+type StickerMetadata = z.infer<typeof stickerMetadataSchema>;
 export interface PreparedSticker { id: string; bytes: Uint8Array; width: number; height: number }
 export interface LibrarySticker { message: MessageDTO; metadata: StickerMetadata }
 

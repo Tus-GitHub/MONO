@@ -2,7 +2,7 @@ import { z } from "zod";
 import { idSchema } from "./common";
 import { chatKeyIdSchema, encryptedBodySchema } from "./chat-security";
 import { VIDEO_MAX_BYTES } from "@/lib/together/video-policy";
-export const videoStartSchema = z.object({
+const videoStartSchema = z.object({
   action: z.literal("start"), clientNonce: z.string().uuid(), keyId: chatKeyIdSchema,
   body: encryptedBodySchema, byteLength: z.number().int().positive().max(VIDEO_MAX_BYTES),
 }).strict();

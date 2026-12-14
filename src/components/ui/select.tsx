@@ -7,7 +7,7 @@ import { useBackButton } from "./_dialog-primitives";
 import { Icon } from "./icon";
 import { cn } from "@/lib/utils/cn";
 
-export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "multiple" | "size"> {
+interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "multiple" | "size"> {
   uiSize?: ControlSize;
   invalid?: boolean;
 }

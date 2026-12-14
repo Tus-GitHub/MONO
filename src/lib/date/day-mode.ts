@@ -10,15 +10,15 @@ import { buildTimeline, type TimelineInput, type TimelineSlot } from "@/lib/date
  * plan's wall clock line up.
  */
 
-export type DayPhase = "before" | "during" | "after" | "untimed";
+type DayPhase = "before" | "during" | "after" | "untimed";
 
-export interface DaySlot extends TimelineSlot {
+interface DaySlot extends TimelineSlot {
   index: number;
   startMinutes: number | null;
   endMinutes: number | null;
 }
 
-export interface DayView {
+interface DayView {
   phase: DayPhase;
   slots: DaySlot[];
   currentIndex: number | null;

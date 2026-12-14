@@ -15,7 +15,7 @@ export const BREAKPOINTS = {
   "2xl": 1536, // large desktops
 } as const;
 
-export type Breakpoint = keyof typeof BREAKPOINTS;
+type Breakpoint = keyof typeof BREAKPOINTS;
 
 export const mediaUp = (bp: Breakpoint) => `(min-width: ${BREAKPOINTS[bp]}px)`;
 export const mediaDown = (bp: Breakpoint) => `(max-width: ${BREAKPOINTS[bp] - 0.02}px)`;

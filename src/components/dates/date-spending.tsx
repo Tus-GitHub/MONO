@@ -7,7 +7,7 @@ import { EXPENSE_CATEGORY_COLOR } from "@/lib/date/expense-labels";
 import { formatMoney } from "@/lib/utils/format";
 import { cn } from "@/lib/utils/cn";
 
-export interface SpendingView {
+interface SpendingView {
   currency: string;
   totalCents: number;
   expenseCount: number;

@@ -25,7 +25,7 @@ export interface ExpenseDefaults {
   spentAtLocal: string; // "YYYY-MM-DDTHH:MM" or ""
 }
 
-export const EMPTY_EXPENSE: ExpenseDefaults = {
+const EMPTY_EXPENSE: ExpenseDefaults = {
   description: "",
   amount: "",
   category: ExpenseCategory.FOOD,

@@ -64,7 +64,7 @@ export async function markDateActivitySeen(coupleId: string, userId: string): Pr
 // it collapses a run of the same kind into one counted line.
 // ---------------------------------------------------------------------------
 
-export interface PartnerActivityItem {
+interface PartnerActivityItem {
   dateId: string;
   dateTitle: string;
   summary: string;

@@ -22,7 +22,7 @@ export interface CategoryComparison {
   delta: number | null;
 }
 
-export type InsightKind = "top" | "agreement" | "lean" | "low";
+type InsightKind = "top" | "agreement" | "lean" | "low";
 
 export interface AgreementInsight {
   kind: InsightKind;
@@ -158,7 +158,7 @@ const REVISIT_RANK: Record<ReviewRevisit, number> = {
   NEVER_AGAIN: 0,
 };
 
-export type RevisitLevel =
+type RevisitLevel =
   | "strong"
   | "worth-considering"
   | "mixed"

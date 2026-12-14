@@ -11,7 +11,7 @@ export function reversiFlips(board: number[], cell: number, side: Side): number[
   }
   return flips;
 }
-export interface PieceMove { from: number; to: number; jumped?: number }
+interface PieceMove { from: number; to: number; jumped?: number }
 const pieceSide = (piece: number): Side | null => piece === 1 || piece === 3 ? 0 : piece === 2 || piece === 4 ? 1 : null;
 export function checkersMoves(state: ArcadeState, side: Side): PieceMove[] {
   const moves: PieceMove[] = [], jumps: PieceMove[] = [], forced = numberData(state, "forced");
@@ -41,15 +41,12 @@ export function breakthroughMoves(state: ArcadeState, side: Side): PieceMove[] {
   }
   return moves;
 }
-export const chessSquare = (cell: number): Square => `${"abcdefgh"[cell % 8]}${8 - Math.floor(cell / 8)}` as Square;
+const chessSquare = (cell: number): Square => `${"abcdefgh"[cell % 8]}${8 - Math.floor(cell / 8)}` as Square;
 export const chessCell = (square: string) => (8 - Number(square[1])) * 8 + "abcdefgh".indexOf(square[0]);
 export function chessBoard(chess: Chess): number[] {
   return chess.board().flat().map((piece) => piece ? "pnbrqk".indexOf(piece.type) + 1 + (piece.color === "b" ? 6 : 0) : 0);
 }
-export function chessMoves(state: ArcadeState): PieceMove[] {
-  return new Chess(String(state.data.fen)).moves({ verbose: true }).map((move) => ({ from: chessCell(move.from), to: chessCell(move.to) }));
-}
-export function hexConnected(board: number[], side: Side): boolean {
+function hexConnected(board: number[], side: Side): boolean {
   const queue = Array.from({ length: 5 }, (_, n) => side === 0 ? n : n * 5).filter((cell) => board[cell] === side + 1);
   const seen = new Set(queue);
   for (let i = 0; i < queue.length; i++) {

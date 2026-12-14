@@ -22,7 +22,3 @@ export async function settingsRequest<T>(path: string, body?: unknown, signal?: 
   try { return await response.json() as T; }
   catch { throw new Error("That request couldn't finish. Please refresh and try again."); }
 }
-
-export function settingsErrorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : "Something went wrong. Please try again.";
-}

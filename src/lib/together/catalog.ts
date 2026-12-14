@@ -8,7 +8,6 @@ export const STICKERS = [
   { id: "proud", emoji: "🌟", label: "Proud of you", background: "bg-warning-tint" },
   { id: "sleep", emoji: "🌙", label: "Sweet dreams", background: "bg-accent-tint" },
 ] as const;
-export const EMOJI = ["❤️", "🥰", "😂", "😘", "🥺", "🫂", "😍", "🎉", "🌹", "✨", "👍", "💕"];
 export const EMOJI_OPTIONS = [
   ["❤️", "love heart"], ["🥰", "love smile happy"], ["😂", "laugh tears funny"], ["😘", "kiss love"],
   ["🥺", "please miss you"], ["🫂", "hug comfort"], ["😍", "love heart eyes"], ["🎉", "celebrate party"],

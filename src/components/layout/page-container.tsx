@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils/cn";
 
-export type PageWidth = "narrow" | "default" | "wide" | "full";
+type PageWidth = "narrow" | "default" | "wide" | "full";
 
 const widthClass: Record<PageWidth, string> = {
   // Focused forms and settings — comfortable single-column reading measure.

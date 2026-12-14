@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils/cn";
 import { AMOR_LETTERS, AMOR_M, AMOR_O, AMOR_STEM } from "@/lib/brand/wordmark";
 
 /** The M shares its right stem with a dotted i: a hidden Mio inside AMOR. */
-export function AmorWordmark({ className }: { className?: string }) {
+function AmorWordmark({ className }: { className?: string }) {
   return <svg viewBox="0 0 306 128" fill="currentColor" aria-hidden="true" className={cn("amor-wordmark shrink-0", className)}>
     <path d={AMOR_LETTERS} fillRule="evenodd" /><path d={AMOR_M} />
     <path d={AMOR_O} fillRule="evenodd" /><path d={AMOR_STEM} className="fill-primary" />

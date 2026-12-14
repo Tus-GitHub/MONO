@@ -26,7 +26,7 @@ function GoogleG({ className }: { className?: string }) {
 }
 
 /** Renders only when Google OAuth credentials are configured. */
-export function GoogleButton({ label = "Continue with Google", invite }: { label?: string; invite?: string }) {
+function GoogleButton({ label = "Continue with Google", invite }: { label?: string; invite?: string }) {
   if (!googleOAuthConfigured) return null;
   return (
     <a
@@ -43,7 +43,7 @@ export function GoogleButton({ label = "Continue with Google", invite }: { label
 }
 
 /** The "or" divider used between Google and the email form. */
-export function AuthDivider() {
+function AuthDivider() {
   return (
     <div className="flex items-center gap-3 text-2xs font-medium uppercase tracking-wide text-faint">
       <span className="h-px flex-1 bg-line" />

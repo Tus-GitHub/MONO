@@ -50,7 +50,7 @@ export function Input({ className, uiSize = "md", invalid, type, compact, ...pro
   );
 }
 
-export interface TextareaProps extends ComponentPropsWithRef<"textarea"> {
+interface TextareaProps extends ComponentPropsWithRef<"textarea"> {
   invalid?: boolean;
 }
 

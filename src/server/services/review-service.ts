@@ -37,7 +37,7 @@ const REVIEW_SELECT = {
 
 type ReviewRow = Prisma.DateReviewGetPayload<{ select: typeof REVIEW_SELECT }>;
 
-export interface MyReviewView {
+interface MyReviewView {
   submitted: boolean;
   overallRating: number | null;
   suggestedOverall: number | null;

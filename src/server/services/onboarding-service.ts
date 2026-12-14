@@ -103,8 +103,6 @@ export function onboardingPath(step: OnboardingStep): string {
   }
 }
 
-export const ONBOARDING_STEP_ORDER: OnboardingStep[] = ["profile", "connect", "couple", "ready"];
-
 export const ONBOARDING_STEP_META: Record<
   Exclude<OnboardingStep, "ready">,
   { index: number; label: string }

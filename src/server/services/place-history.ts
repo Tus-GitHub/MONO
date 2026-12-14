@@ -7,7 +7,7 @@ import { averageScore } from "@/lib/review/scale";
 import { sharedPlaceRatings } from "@/lib/date/place-ratings";
 import { DATE_VENUE_SELECT, visitedPlaces } from "./date-venues";
 
-export interface PlaceHistoryEntry {
+interface PlaceHistoryEntry {
   /** Revealed venue ratings, on the 1–10 scale. Never date-wide scores. */
   scores: number[];
   visits: number;

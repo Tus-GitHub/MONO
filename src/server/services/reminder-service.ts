@@ -227,28 +227,6 @@ export async function getUserDateReminders(dateId: string, userId: string) {
   }));
 }
 
-export async function snoozeReminder(
-  id: string,
-  userId: string,
-  until?: Date,
-): Promise<void> {
-  await prisma.dateReminder.updateMany({
-    where: { id, userId },
-    data: {
-      scheduledFor: until ?? new Date(Date.now() + DAY),
-      sentAt: null,
-      dismissedAt: null,
-    },
-  });
-}
-
-export async function dismissReminder(id: string, userId: string): Promise<void> {
-  await prisma.dateReminder.updateMany({
-    where: { id, userId },
-    data: { dismissedAt: new Date() },
-  });
-}
-
 // ---------------------------------------------------------------------------
 // Delivery
 // ---------------------------------------------------------------------------

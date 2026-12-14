@@ -24,7 +24,7 @@ export function scoreLabel(score: number | null | undefined): string {
   return LABELS[Math.min(SCORE_MAX, Math.max(SCORE_MIN, Math.round(score)))] ?? "—";
 }
 
-export type ScoreTone = "low" | "mid" | "high";
+type ScoreTone = "low" | "mid" | "high";
 
 export function scoreTone(score: number | null | undefined): ScoreTone {
   if (score == null) return "mid";

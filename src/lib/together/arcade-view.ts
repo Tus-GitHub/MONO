@@ -55,8 +55,8 @@ export function legalArcadeMoves(state: ArcadeState, side: Side): ArcadeMove[] {
   }
 }
 
-export interface ArcadeCell { key: number; label: string; owner?: Side; move?: ArcadeMove; select?: number; coordinate?: string; muted?: boolean }
-export interface ArcadeView { columns: number; cells: ArcadeCell[]; controls: { label: string; move: ArcadeMove }[]; info: string; markChoices?: ("S" | "O" | "X")[]; guess?: { min: number; max: number }; promotion?: boolean }
+interface ArcadeCell { key: number; label: string; owner?: Side; move?: ArcadeMove; select?: number; coordinate?: string; muted?: boolean }
+interface ArcadeView { columns: number; cells: ArcadeCell[]; controls: { label: string; move: ArcadeMove }[]; info: string; markChoices?: ("S" | "O" | "X")[]; guess?: { min: number; max: number }; promotion?: boolean }
 const CHESS_SYMBOLS = ["", "♙", "♘", "♗", "♖", "♕", "♔", "♟", "♞", "♝", "♜", "♛", "♚"];
 const CARD_SYMBOLS = ["🌹", "☕", "🌙", "🍓", "🦋", "🎵", "🍿", "🌻"];
 

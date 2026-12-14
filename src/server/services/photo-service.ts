@@ -101,22 +101,6 @@ export async function assertPhotoReplaceable(photoId: string): Promise<void> {
   await authorizePhoto(photoId);
 }
 
-export async function listDatePhotos(dateId: string): Promise<PhotoView[]> {
-  const { resource } = await authorizeDate(dateId);
-  const [rows, date] = await Promise.all([
-    prisma.datePhoto.findMany({
-      where: { dateId: resource.id, deletedAt: null },
-      orderBy: { sortOrder: "asc" },
-      select: PHOTO_SELECT,
-    }),
-    prisma.date.findUniqueOrThrow({
-      where: { id: resource.id },
-      select: { bestPhotoId: true },
-    }),
-  ]);
-  return rows.map((row) => toPhotoView(row, date.bestPhotoId));
-}
-
 async function storeVariants(
   baseKey: string,
   processed: ProcessedImage,
@@ -338,7 +322,7 @@ export async function getBestPhotoWall(): Promise<WallPhoto[]> {
   );
 }
 
-export const PHOTO_WALL_PAGE_SIZE = 48;
+const PHOTO_WALL_PAGE_SIZE = 48;
 
 export interface PhotoWallPage {
   photos: WallPhoto[];

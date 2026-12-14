@@ -45,14 +45,3 @@ export function buildTimeline(
     return { ...activity, minutes, startAt, endAt };
   });
 }
-
-export function totalActivityMinutes(activities: TimelineInput[]): number {
-  return activities.reduce(
-    (sum, activity) => sum + (activity.durationMinutes ?? DEFAULT_ACTIVITY_MINUTES),
-    0,
-  );
-}
-
-export function totalActivityCents(activities: TimelineInput[]): number {
-  return activities.reduce((sum, activity) => sum + (activity.costCents ?? 0), 0);
-}

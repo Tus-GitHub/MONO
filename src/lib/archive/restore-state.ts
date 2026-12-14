@@ -1,5 +1,5 @@
 export interface RestoreApproval { code: string; digest: string; expiresAt: number }
-export type RestoreStage = "empty" | "preview" | "approved" | "expired" | "blocked" | "restored";
+type RestoreStage = "empty" | "preview" | "approved" | "expired" | "blocked" | "restored";
 export function restoreStage(input: { selectedDigest: string | null; approval: RestoreApproval | null; blocked: boolean; restored: boolean }, now = Date.now()): RestoreStage {
   if (input.restored) return "restored";
   if (input.blocked) return "blocked";

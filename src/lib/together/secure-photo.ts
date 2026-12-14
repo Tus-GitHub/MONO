@@ -2,7 +2,7 @@ import { CHAT_IMAGE_LIMIT } from "./catalog";
 import { chatAAD, encryptBytes, type ChatKey } from "./chat-crypto";
 
 // Re-encode on the device: the server must never decode a plaintext chat image.
-export async function prepareSecurePhoto(file: Blob) {
+async function prepareSecurePhoto(file: Blob) {
   if (file.size > 25 * 1024 * 1024) throw new Error("Choose a photo smaller than 25 MB.");
   const url = URL.createObjectURL(file), image = new Image();
   try {

@@ -1,7 +1,7 @@
 import type { LocalPlan } from "@/lib/validation/new-plan";
 import { planStepErrors } from "./plan-validation";
 
-export function clockMinutes(time?: string): number | null {
+function clockMinutes(time?: string): number | null {
   return time && /^([01]\d|2[0-3]):[0-5]\d$/.test(time)
     ? Number(time.slice(0, 2)) * 60 + Number(time.slice(3)) : null;
 }

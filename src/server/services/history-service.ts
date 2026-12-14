@@ -44,7 +44,7 @@ export const HISTORY_INCLUDE = {
   _count: { select: { photos: true } },
 } satisfies Prisma.DateInclude;
 
-export type HistoryRow = Prisma.DateGetPayload<{ include: typeof HISTORY_INCLUDE }>;
+type HistoryRow = Prisma.DateGetPayload<{ include: typeof HISTORY_INCLUDE }>;
 
 /** Flatten one completed-date row to a `DateHistoryItem`. The single mapper — no duplication. */
 export function mapDateRowToItem(
@@ -106,7 +106,7 @@ export function mapDateRowToItem(
   };
 }
 
-export interface DateHistoryResult {
+interface DateHistoryResult {
   items: DateHistoryItem[];
   total: number; // matched
   totalCompleted: number; // all completed dates — for the "nothing yet" state

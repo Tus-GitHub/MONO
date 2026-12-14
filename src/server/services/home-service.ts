@@ -41,7 +41,7 @@ const UPCOMING_STATUSES = [
 
 // ---------------------------------------------------------------------------
 
-export interface HomeCounts {
+interface HomeCounts {
   total: number;
   upcoming: number;
   completed: number;
@@ -336,7 +336,7 @@ async function getMembers(coupleId: string) {
 
 // ---------------------------------------------------------------------------
 
-export interface HomeData {
+interface HomeData {
   couple: { name: string | null; photoUrl: string | null; anniversaryAt: string | null; timezone: string };
   members: { id: string; name: string; nickname: string | null; avatarUrl: string | null }[];
   counts: HomeCounts;

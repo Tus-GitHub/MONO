@@ -43,8 +43,3 @@ export function getPushChannel(): PushChannel {
   }
   return cached;
 }
-
-/** Whether real browser push is available on this deployment (VAPID configured). */
-export function isPushConfigured(): boolean {
-  return Boolean(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY);
-}

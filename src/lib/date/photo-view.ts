@@ -36,14 +36,3 @@ export interface CoverImage {
   width: number | null;
   height: number | null;
 }
-
-export function coverFromPhoto(photo: PhotoView): CoverImage {
-  return {
-    thumbUrl: photo.thumbUrl,
-    displayUrl: photo.displayUrl,
-    fullUrl: photo.fullUrl,
-    blurDataUrl: photo.blurDataUrl,
-    width: photo.width,
-    height: photo.height,
-  };
-}

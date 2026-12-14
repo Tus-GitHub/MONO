@@ -28,9 +28,9 @@ const DEFAULT_TTL_HOURS = 72;
 const MAX_TTL_HOURS = 24 * 14;
 const MAX_MEMBERS = 2;
 
-export type InvitationState = "pending" | "accepted" | "revoked" | "expired";
+type InvitationState = "pending" | "accepted" | "revoked" | "expired";
 
-export function invitationState(
+function invitationState(
   invitation: { expiresAt: Date; acceptedAt: Date | null; revokedAt: Date | null },
   now = new Date(),
 ): InvitationState {
@@ -38,7 +38,7 @@ export function invitationState(
   return state === "consumed" ? "accepted" : state === "available" ? "pending" : state;
 }
 
-export function invitationUrl(token: string): string {
+function invitationUrl(token: string): string {
   return new URL(`/invite/${token}`, env.APP_URL).toString();
 }
 

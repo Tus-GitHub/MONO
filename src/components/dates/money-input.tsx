@@ -2,10 +2,6 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils/cn";
 import { currencySymbol } from "@/lib/utils/format";
 
-export function centsToInput(cents: number | null | undefined): string {
-  return cents == null ? "" : (cents / 100).toString();
-}
-
 /** Decimal money field prefixed with the date's currency. */
 export function MoneyInput({
   id,

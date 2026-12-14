@@ -43,11 +43,6 @@ export const currencySchema = z
   .toUpperCase()
   .length(3, "Use a 3-letter currency code.");
 
-export const paginationSchema = z.object({
-  cursor: z.string().optional(),
-  take: z.coerce.number().int().min(1).max(100).default(20),
-});
-
 /** Flatten a ZodError into the `{ field: string[] }` shape used by ActionState/forms. */
 export function toFieldErrors(error: z.ZodError): Record<string, string[]> {
   const flattened = error.flatten();

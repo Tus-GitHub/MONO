@@ -44,4 +44,3 @@ export const acceptInvitationSchema = z.object({
 export type CreateCoupleInput = z.infer<typeof createCoupleSchema>;
 export type JoinCoupleInput = z.infer<typeof joinCoupleSchema>;
 export type CoupleSetupInput = z.infer<typeof coupleSetupSchema>;
-export type CreateInvitationInput = z.infer<typeof createInvitationSchema>;

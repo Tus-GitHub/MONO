@@ -35,16 +35,6 @@ function safeName(filename: string): string {
 }
 
 /**
- * Object keys are namespaced by owner. The `/media` route parses the prefix and re-checks
- * access before streaming, so the key layout is itself part of the isolation story:
- *   users/<userId>/...            → owner; their current avatar also allows an active partner
- *   couples/<coupleId>/...        → only active members of that couple
- */
-export function buildDatePhotoKey(coupleId: string, dateId: string, filename: string): string {
-  return `couples/${coupleId}/dates/${dateId}/photos/${safeName(filename)}`;
-}
-
-/**
  * Extensionless base key for one uploaded photo. Its variants hang off this base
  * (`<base>.webp`, `<base>.display.webp`, `<base>.thumb.webp`), so they all sit under the same
  * `couples/<id>/` prefix the `/media` route authorizes against, and the random token makes any

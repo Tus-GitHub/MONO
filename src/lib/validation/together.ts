@@ -4,7 +4,7 @@ import { arcadeMove } from "@/lib/together/arcade-state";
 import { idSchema } from "./common";
 export const sequenceSchema = z.string().regex(/^\d{1,19}$/).transform(BigInt).refine((value) => value <= BigInt("9223372036854775807"));
 const nonce = z.string().uuid();
-export const gameMoveSchema = z.union([arcadeMove, z.object({ type: z.literal("token"), token: z.number().int().min(0).max(3) })]);
+const gameMoveSchema = z.union([arcadeMove, z.object({ type: z.literal("token"), token: z.number().int().min(0).max(3) })]);
 export const gameActionSchema = z.discriminatedUnion("action", [
   z.object({ action: z.enum(["rematch-request", "rematch-accept", "rematch-decline", "rematch-cancel"]), id: idSchema, version: z.number().int().nonnegative() }),
   z.object({ action: z.literal("create"), kind: z.nativeEnum(MiniGameKind), clientNonce: nonce }),

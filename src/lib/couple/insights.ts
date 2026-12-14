@@ -22,7 +22,7 @@ export const CATEGORY_MIN_SAMPLE = 2;
 /** A per-person gap is only surfaced once each side has this many dates for the category… */
 export const GAP_MIN_SAMPLE = 3;
 /** …and the two averages differ by at least this many points. */
-export const GAP_MIN_DELTA = 1;
+const GAP_MIN_DELTA = 1;
 
 export interface MemberRef {
   id: string;

@@ -48,7 +48,7 @@ export function TogetherRoom({ initial, userId }: { initial: TogetherSnapshot; u
     <ChatConversation chat={chat} chatKey={chatKey} onUnlock={setChatKey} userId={userId} openGame={(id) => router.push(`/games/${id}`)} />
   </div>;
 }
-export function ChatConversation({ chat, chatKey, onUnlock, userId, openGame }: {
+function ChatConversation({ chat, chatKey, onUnlock, userId, openGame }: {
   chat: ReturnType<typeof useTogether>; chatKey: ChatKey | null; onUnlock: (key: ChatKey) => void; userId: string; openGame: (id: string) => void;
 }) {
   return <section aria-label="Chat conversation" className="flex min-h-0 flex-1 flex-col">

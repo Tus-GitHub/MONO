@@ -13,13 +13,13 @@ export type GameKind = keyof typeof GAME_LABEL;
 export type Player = 0 | 1;
 const player = z.union([z.literal(0), z.literal(1)]);
 const cell = z.union([z.literal(0), z.literal(1), z.null()]);
-export const boardSchema = z.object({ type: z.enum(["TIC_TAC_TOE", "CONNECT_FOUR"]), board: z.array(cell), turn: player });
-export const ludoSchema = z.object({ type: z.literal("LUDO"), tokens: z.tuple([z.array(z.number().int().min(-1).max(57)).length(4), z.array(z.number().int().min(-1).max(57)).length(4)]), turn: player, die: z.number().int().min(1).max(6).nullable(), lastRoll: z.number().int().min(1).max(6).optional() });
-export type BoardState = z.infer<typeof boardSchema>;
+const boardSchema = z.object({ type: z.enum(["TIC_TAC_TOE", "CONNECT_FOUR"]), board: z.array(cell), turn: player });
+const ludoSchema = z.object({ type: z.literal("LUDO"), tokens: z.tuple([z.array(z.number().int().min(-1).max(57)).length(4), z.array(z.number().int().min(-1).max(57)).length(4)]), turn: player, die: z.number().int().min(1).max(6).nullable(), lastRoll: z.number().int().min(1).max(6).optional() });
+type BoardState = z.infer<typeof boardSchema>;
 export type LudoState = z.infer<typeof ludoSchema>;
 export type GameState = BoardState | LudoState | ArcadeState;
 export type GameMove = ArcadeMove | { type: "token"; token: number };
-export interface GameTurn { state: GameState; outcome?: Player | "draw" }
+interface GameTurn { state: GameState; outcome?: Player | "draw" }
 export const other = (who: Player): Player => who === 0 ? 1 : 0;
 export const LUDO_SAFE = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
 export const ludoSquare = (who: Player, progress: number) => (progress + who * 26) % 52;

@@ -34,7 +34,7 @@ export function googleRedirectUri(): string {
   return new URL(googleProvider.callbackPath, env.APP_URL).toString();
 }
 
-export interface OAuthProfile {
+interface OAuthProfile {
   provider: AuthProvider;
   providerAccountId: string;
   email: string;

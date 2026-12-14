@@ -18,7 +18,7 @@ function createDriver(): EmailDriver {
 
 const globalForMailer = globalThis as unknown as { mailer?: EmailDriver };
 
-export const mailer: EmailDriver = globalForMailer.mailer ?? createDriver();
+const mailer: EmailDriver = globalForMailer.mailer ?? createDriver();
 
 if (!isProduction) globalForMailer.mailer = mailer;
 

@@ -84,7 +84,7 @@ export function acquireScreenMedia(signal: AbortSignal) {
   }, signal, "Screen sharing was cancelled or wasn't allowed. Your call is still connected.", "Screen selection took too long. Your call is still connected; try Share screen again.", screenCaptureError);
 }
 
-export function screenCaptureError(error: unknown) {
+function screenCaptureError(error: unknown) {
   const name = error instanceof Error ? error.name : "";
   if (name === "NotReadableError") return "Your device couldn’t capture that screen. Keep the selected app open, stop other screen recordings, then try again. Your call continues.";
   if (name === "NotFoundError" || name === "NotSupportedError") return "This browser has no screen source to share. Use a supported desktop browser; your call continues.";

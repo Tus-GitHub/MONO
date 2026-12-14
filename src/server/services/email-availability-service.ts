@@ -4,7 +4,7 @@ import { prisma } from "@/lib/db/prisma";
 import { ValidationError } from "@/lib/errors";
 import { emailSchema } from "@/lib/validation/common";
 
-export const EMAIL_REGISTERED = "This email is already registered. Sign in or use another email.";
+const EMAIL_REGISTERED = "This email is already registered. Sign in or use another email.";
 
 export function emailRegisteredError() {
   return new ValidationError(EMAIL_REGISTERED, { email: [EMAIL_REGISTERED] });

@@ -1,6 +1,6 @@
 import type { IconName } from "@/components/ui/icon";
 
-export interface NavItem {
+interface NavItem {
   key: string;
   label: string;
   /** Short label for the mobile bottom nav. */

@@ -81,7 +81,7 @@ export interface SavedPlaceOption {
   name: string;
 }
 
-export interface PlanDateDTO {
+interface PlanDateDTO {
   id: string;
   version: number;
   timezone: string;

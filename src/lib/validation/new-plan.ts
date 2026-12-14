@@ -2,7 +2,7 @@ import { z } from "zod";
 import { ExpensePayer } from "@prisma/client";
 import { selectPlaceSchema } from "./place";
 
-export const localPlaceSchema = z.object({ selection: selectPlaceSchema, name: z.string().max(160), city: z.string().max(120).nullish(),
+const localPlaceSchema = z.object({ selection: selectPlaceSchema, name: z.string().max(160), city: z.string().max(120).nullish(),
   address: z.string().max(500).nullish(), imageUrl: z.string().max(4000).nullish() });
 export const localPlanSchema = z.object({
   key: z.string().max(36), title: z.string().max(160), category: z.string().max(24),

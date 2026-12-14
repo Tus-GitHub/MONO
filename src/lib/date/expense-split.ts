@@ -6,7 +6,7 @@ import { ExpensePayer } from "@prisma/client";
  * is done in the canonical OWNER / PARTNER frame; callers translate to "me / them" for display.
  */
 
-export interface ExpenseShareInput {
+interface ExpenseShareInput {
   amountCents: number;
   paidBy: ExpensePayer;
   /** OWNER's portion when `paidBy = CUSTOM`; ignored otherwise. */
@@ -33,7 +33,7 @@ export function ownerShareOf(expense: ExpenseShareInput): number {
   }
 }
 
-export interface Contributions {
+interface Contributions {
   totalCents: number;
   ownerCents: number;
   partnerCents: number;

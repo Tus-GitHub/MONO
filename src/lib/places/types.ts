@@ -1,7 +1,7 @@
 import type { PlaceCategory } from "@prisma/client";
 
 export interface GeoPoint { latitude: number; longitude: number }
-export const NEARBY_RADIUS_KM = 20;
+const NEARBY_RADIUS_KM = 20;
 export const NEARBY_RADII_KM = [1, 5, 10, 20, 50, 100] as const;
 export function venueRadius(value?: number): number {
   return Number.isFinite(value) ? Math.min(100, Math.max(1, Math.round(value!))) : NEARBY_RADIUS_KM;

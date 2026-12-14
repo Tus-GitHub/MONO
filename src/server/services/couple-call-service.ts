@@ -10,7 +10,7 @@ import type { CallDTO, SignalDTO } from "@/lib/together/types";
 import { requireTogether, withTogetherWrite } from "./together-context";
 import { enqueueNotification } from "./notification-delivery-service";
 
-export function effectiveCallStatus(call: CoupleCall, now = Date.now()): CallDTO["status"] {
+function effectiveCallStatus(call: CoupleCall, now = Date.now()): CallDTO["status"] {
   if (call.status === "RINGING" && now - call.createdAt.getTime() > 60_000) return "MISSED";
   if (call.status === "ACCEPTED" && (now - call.callerSeenAt.getTime() > 90_000 || now - (call.calleeSeenAt?.getTime() ?? 0) > 90_000)) return "ENDED";
   return call.status;

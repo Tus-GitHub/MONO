@@ -27,7 +27,7 @@ import { getPlaceHistoryMap, score10 } from "@/server/services/place-history";
 import type { CustomPlaceInput, SelectPlaceInput } from "@/lib/validation/place";
 import { assertPlanEditable, withDateWrite } from "@/server/services/date-write";
 
-export interface PlaceSummary {
+interface PlaceSummary {
   id: string;
   name: string;
   category: PlaceCategory;
@@ -37,7 +37,7 @@ export interface PlaceSummary {
 // --- save / favourite / custom -------------------------------------------
 
 /** Resolve a place selection to a saved AMOR `Place` (creating one for external/custom). */
-export async function resolvePlace(
+async function resolvePlace(
   context: CoupleContext,
   input: SelectPlaceInput,
 ): Promise<PlaceSummary> {
@@ -371,13 +371,4 @@ export async function getPlaceDetail(placeId: string): Promise<PlaceDetailView> 
       relevance,
     },
   };
-}
-
-export async function listSavedPlaces(): Promise<PlaceSummary[]> {
-  const { couple } = await requireCoupleContext();
-  return prisma.place.findMany({
-    where: { coupleId: couple.id, deletedAt: null },
-    orderBy: [{ isFavorite: "desc" }, { name: "asc" }],
-    select: { id: true, name: true, category: true, city: true },
-  });
 }

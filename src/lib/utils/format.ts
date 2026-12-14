@@ -30,23 +30,6 @@ export function formatDate(
   return new Intl.DateTimeFormat("en", { dateStyle: style }).format(date);
 }
 
-export function formatTime(value: Date | string | null | undefined): string {
-  if (!value) return "";
-  const date = typeof value === "string" ? new Date(value) : value;
-  if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("en", { hour: "numeric", minute: "2-digit" }).format(date);
-}
-
-export function formatTimeRange(
-  start: Date | string | null | undefined,
-  end: Date | string | null | undefined,
-): string {
-  const s = formatTime(start);
-  const e = formatTime(end);
-  if (s && e) return `${s} – ${e}`;
-  return s || e || "";
-}
-
 /** "in 3 days" · "Tomorrow" · "Today" · "2 hours ago". Rounds to the largest sensible unit. */
 export function relativeTime(target: Date | string, now: Date = new Date()): string {
   const date = typeof target === "string" ? new Date(target) : target;
@@ -83,16 +66,6 @@ export function countdownLabel(target: Date | string, now: Date = new Date()): s
   return relativeTime(when, now);
 }
 
-/** True when `value` falls on the same calendar day as `now`. */
-export function isSameDay(value: Date | string, now: Date = new Date()): boolean {
-  const d = typeof value === "string" ? new Date(value) : value;
-  return (
-    d.getFullYear() === now.getFullYear() &&
-    d.getMonth() === now.getMonth() &&
-    d.getDate() === now.getDate()
-  );
-}
-
 /** "19:00" → "7:00 PM". Formats a wall-clock string without timezone conversion. */
 export function formatWallTime(hhmm: string | null | undefined): string {
   if (!hhmm || !/^\d{2}:\d{2}$/.test(hhmm)) return "";
@@ -113,15 +86,6 @@ export function formatWallDate(ymd: string | null | undefined, style: "full" | "
   return new Intl.DateTimeFormat("en", { dateStyle: style, timeZone: "UTC" }).format(
     new Date(`${ymd}T12:00:00.000Z`),
   );
-}
-
-export function formatDurationMinutes(minutes: number | null | undefined): string {
-  if (!minutes || minutes <= 0) return "";
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  if (h && m) return `${h}h ${m}m`;
-  if (h) return `${h}h`;
-  return `${m}m`;
 }
 
 export function possessiveNames(names: string[]): string {

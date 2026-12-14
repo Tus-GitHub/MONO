@@ -1,3 +1,6 @@
+## Dead-code cleanup (2026-12-14) — UNPUBLISHED, verified
+Removed ~1,760 lines with no route/UI change (110 routes before and after): 11 unreachable files (old planner wizard in `components/plan/*-step.tsx`, `activity-row`, `place-field`, `plan-stepper`, `timeline`; `lib/date/itinerary.ts` + its test; `lib/design/motion.ts`; `types/index.ts`), ~55 exports referenced nowhere (src, test/, scripts), and the `export` keyword on ~120 internal-only symbols. Tests count as users, so test-only helpers (e.g. `createDate`) were kept. Verified: tsc (incl. test/), eslint, 680 unit tests, production build. Integration/e2e suites need a local Postgres and were not run. Kept: `src/types/ambient.d.ts`, `/style` gallery, tests, docs.
+
 ## Security audit fixes (2026-12-14) — UNPUBLISHED, tests/lint/build pass
 Audit found no P0. Fixed locally: **P1** Google sign-in no longer links into an unverified password account without destroying that account's password, sessions, reset tokens and push devices (`src/lib/auth/oauth/google.ts`, test `google.test.ts`). **P2** shared PostgreSQL rate limiter (`src/lib/security/durable-limit.ts`, table `rate_limits` via migration `20261214000000_durable_rate_limits`, keys SHA-256 hashed, falls back to in-memory if DB is down); `checkRateLimit` now uses it; per-account failed-login throttle (10 per 15 min) in `authenticate`. **P3** uploads refuse `Sec-Fetch-Site: cross-site` and oversized Content-Length before buffering; per-user limits on place search and location lookup. Not done (deliberate): zod 4/Prisma 7 major upgrades (npm audit highs, low reach), nonce-based CSP, session idle timeout. Tradeoff: per-account throttle lets an attacker delay a victim's login up to 15 min. Migration must deploy before the new code runs against production (vercel-build migrates first). Verified: SQL on a throwaway local Postgres 17, 682 tests, eslint, build.
 
@@ -143,7 +146,7 @@ User explicitly requested complete implementation and production deployment: pol
 
 # Project Memory — MONO
 
-Last updated: 2026-12-14 (security audit fixes, unpublished; speed work published as 403d64c)
+Last updated: 2026-12-14 (dead-code cleanup, unpublished; security fixes published as fa4d648)
 
 
 

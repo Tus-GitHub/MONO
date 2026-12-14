@@ -22,8 +22,6 @@ export const userSettingsSchema = z.object({
   hidePartnerPreferenceGap: z.boolean(),
 });
 
-export const themeSchema = z.object({ theme: z.enum(THEMES) });
-
 /** Deleting your account is gated on typing the word. */
 export const deleteAccountSchema = z.object({
   confirm: z.literal("DELETE", { message: 'Type "DELETE" to confirm.' }),

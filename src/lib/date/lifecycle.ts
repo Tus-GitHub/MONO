@@ -33,19 +33,6 @@ export const DATE_STATUS_TRANSITIONS: Record<DateStatus, readonly DateStatus[]> 
   [DateStatus.CANCELLED]: [DateStatus.DRAFT, DateStatus.PLANNED],
 };
 
-/** Statuses that represent a date that has happened and can carry completion data. */
-export const COMPLETION_STATUSES: readonly DateStatus[] = [
-  DateStatus.IN_PROGRESS,
-  DateStatus.COMPLETED,
-];
-
-/** Statuses that still represent a plan rather than a lived experience. */
-export const PLANNING_STATUSES: readonly DateStatus[] = [
-  DateStatus.DRAFT,
-  DateStatus.PLANNED,
-  DateStatus.TODAY,
-];
-
 export function canTransition(from: DateStatus, to: DateStatus): boolean {
   if (from === to) return true;
   return DATE_STATUS_TRANSITIONS[from].includes(to);
@@ -57,14 +44,6 @@ export function assertTransition(from: DateStatus, to: DateStatus): void {
       `A date cannot move from ${from} to ${to}.`,
     );
   }
-}
-
-export function isCompletionStatus(status: DateStatus): boolean {
-  return COMPLETION_STATUSES.includes(status);
-}
-
-export function isPlanningStatus(status: DateStatus): boolean {
-  return PLANNING_STATUSES.includes(status);
 }
 
 type LifecycleTimestamps = Partial<

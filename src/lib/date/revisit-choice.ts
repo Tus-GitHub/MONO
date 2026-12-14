@@ -24,9 +24,3 @@ export const REVISIT_CHOICE_META: Record<
     className: "bg-line/60 text-muted",
   },
 };
-
-export const REVISIT_CHOICE_ORDER: RevisitChoice[] = [
-  RevisitChoice.YES,
-  RevisitChoice.MAYBE,
-  RevisitChoice.NO,
-];

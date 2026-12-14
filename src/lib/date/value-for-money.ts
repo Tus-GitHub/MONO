@@ -4,7 +4,7 @@
  * about anyone's finances.
  */
 
-export type ValueTier = "great" | "fair" | "steep" | "unknown";
+type ValueTier = "great" | "fair" | "steep" | "unknown";
 
 export interface ValueForMoney {
   spendCents: number | null;

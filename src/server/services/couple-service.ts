@@ -233,34 +233,3 @@ export async function getCoupleMembersLite(coupleId: string) {
     avatarUrl: row.user.avatarUrl,
   }));
 }
-
-/** Lightweight aggregates for the dashboard shell. */
-export async function getCoupleOverview(coupleId: string) {
-  const [members, dateCounts, memoryCount] = await Promise.all([
-    prisma.coupleMember.findMany({
-      where: { coupleId, status: CoupleMemberStatus.ACTIVE },
-      include: { user: { select: { id: true, name: true, avatarUrl: true } } },
-      orderBy: { createdAt: "asc" },
-    }),
-    prisma.date.groupBy({
-      by: ["status"],
-      where: { coupleId, deletedAt: null },
-      _count: { _all: true },
-    }),
-    prisma.memory.count({ where: { coupleId, deletedAt: null } }),
-  ]);
-
-  return {
-    members: members.map((member) => ({
-      id: member.user.id,
-      name: member.user.name,
-      avatarUrl: member.user.avatarUrl,
-      role: member.role,
-    })),
-    datesByStatus: Object.fromEntries(
-      dateCounts.map((row) => [row.status, row._count._all]),
-    ) as Record<string, number>,
-    totalDates: dateCounts.reduce((sum, row) => sum + row._count._all, 0),
-    memoryCount,
-  };
-}

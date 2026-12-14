@@ -1,5 +1,5 @@
 export type UploadStatus = "queued" | "preparing" | "uploading" | "done" | "error" | "canceled";
-export const UPLOAD_TRANSITIONS: Record<UploadStatus, readonly UploadStatus[]> = {
+const UPLOAD_TRANSITIONS: Record<UploadStatus, readonly UploadStatus[]> = {
   queued: ["preparing", "canceled"], preparing: ["uploading", "error", "canceled"],
   uploading: ["done", "error", "canceled"], error: ["queued"], canceled: ["queued"], done: [],
 };

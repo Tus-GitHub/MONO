@@ -13,7 +13,7 @@ export type PipelineStepKey =
   | "revisit"
   | "memory";
 
-export interface PipelineStep {
+interface PipelineStep {
   key: PipelineStepKey;
   label: string;
   hint: string;

@@ -9,24 +9,8 @@ import { errorState, successState, type ActionState } from "@/lib/utils/result";
 import { localPlanSchema } from "@/lib/validation/new-plan";
 import { saveEditedPlan, saveNewPlan } from "@/server/services/new-plan-service";
 import { idSchema, toFieldErrors } from "@/lib/validation/common";
-import {
-  dateBasicsSchema,
-  dateBudgetSchema,
-  plannedActivitySchema,
-  reorderActivitiesSchema,
-} from "@/lib/validation/date";
-import {
-  addActivity,
-  cancelDate,
-  deleteActivity,
-  deleteDatePlan,
-  finalizePlan,
-  getPlan,
-  reorderActivities,
-  updateActivity,
-  updateBasics,
-  updateBudget,
-} from "@/server/services/plan-service";
+import { dateBasicsSchema, dateBudgetSchema, plannedActivitySchema } from "@/lib/validation/date";
+import { addActivity, finalizePlan, getPlan, updateBasics, updateBudget } from "@/server/services/plan-service";
 import { formValues, toActionError } from "@/server/actions/_helpers";
 
 // --- start a new plan --------------------------------------------------------
@@ -151,56 +135,6 @@ export async function addActivityAction(
   return successState(undefined, "Added.");
 }
 
-export async function updateActivityAction(
-  _prev: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
-  const id = dateId(formData);
-  const activityId = idSchema.parse(formData.get("activityId"));
-  const parsed = plannedActivitySchema.safeParse(formValues(formData));
-  if (!parsed.success) {
-    return errorState("Check the activity details.", toFieldErrors(parsed.error));
-  }
-  try {
-    await updateActivity(id, activityId, parsed.data);
-  } catch (error) {
-    return toActionError(error);
-  }
-  revalidatePath(`/plan/${id}`);
-  return successState(undefined, "Saved.");
-}
-
-export async function deleteActivityAction(
-  _prev: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
-  const id = dateId(formData);
-  const activityId = idSchema.parse(formData.get("activityId"));
-  try {
-    await deleteActivity(id, activityId);
-  } catch (error) {
-    return toActionError(error);
-  }
-  revalidatePath(`/plan/${id}`);
-  return successState(undefined, "Removed.");
-}
-
-export async function reorderActivitiesAction(
-  _prev: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
-  const id = dateId(formData);
-  const parsed = reorderActivitiesSchema.safeParse({ ids: formData.get("ids") });
-  if (!parsed.success) return errorState("Couldn't save that order.");
-  try {
-    await reorderActivities(id, parsed.data.ids);
-  } catch (error) {
-    return toActionError(error);
-  }
-  revalidatePath(`/plan/${id}`);
-  return successState(undefined, "Reordered.");
-}
-
 // --- save & finish ---------------------------------------------------------
 
 export async function finalizePlanAction(
@@ -225,33 +159,4 @@ export async function duplicateDateAction(
 ): Promise<ActionState> {
   const id = dateId(formData);
   redirect(`/plan/new?copy=${encodeURIComponent(id)}`);
-}
-
-export async function cancelDateAction(
-  _prev: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
-  const id = dateId(formData);
-  const reason = formData.get("reason");
-  try {
-    await cancelDate(id, typeof reason === "string" ? reason : undefined);
-  } catch (error) {
-    return toActionError(error);
-  }
-  revalidatePath("/", "layout");
-  redirect(`/dates/${id}`);
-}
-
-export async function deleteDatePlanAction(
-  _prev: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
-  const id = dateId(formData);
-  try {
-    await deleteDatePlan(id);
-  } catch (error) {
-    return toActionError(error);
-  }
-  revalidatePath("/", "layout");
-  redirect("/plan");
 }

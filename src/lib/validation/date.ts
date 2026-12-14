@@ -1,14 +1,7 @@
 import { z } from "zod";
 import { discoveryCategorySchema } from "./discovery";
 import { selectPlaceSchema } from "./place";
-import {
-  DateActivityKind,
-  DateStatus,
-  ExpenseCategory,
-  ExpensePayer,
-  ReviewRevisit,
-  RevisitChoice,
-} from "@prisma/client";
+import { DateStatus, ExpenseCategory, ExpensePayer, ReviewRevisit, RevisitChoice } from "@prisma/client";
 
 import { SCORE_MAX, SCORE_MIN } from "@/lib/review/scale";
 import { isValidLocalDateTime } from "@/lib/utils/timezone";
@@ -84,7 +77,7 @@ const requiredDollarsToCents = z
   .transform((dollars) => Math.round(dollars * 100));
 
 /** Planning payload — the intent for a date. */
-export const datePlanSchema = z.object({
+const datePlanSchema = z.object({
   title: requiredText("Title", 160),
   notes: optionalText(4000),
   scheduledFor: z.coerce.date().optional(),
@@ -93,29 +86,6 @@ export const datePlanSchema = z.object({
   plannedPlaceId: idSchema.optional(),
   expectedBudgetCents: amountCentsSchema.optional(),
   currency: currencySchema.optional(),
-});
-
-export const createDateSchema = datePlanSchema;
-export const updateDatePlanSchema = datePlanSchema.partial();
-
-/** Completion payload — what actually happened; may diverge from the plan. */
-export const dateCompletionSchema = z.object({
-  actualPlaceId: idSchema.optional(),
-  actualLocationText: optionalText(300),
-  actualStartAt: z.coerce.date().optional(),
-  actualEndAt: z.coerce.date().optional(),
-  actualSpendCents: amountCentsSchema.optional(),
-});
-
-export const dateActivitySchema = z.object({
-  kind: z.nativeEnum(DateActivityKind).default(DateActivityKind.PLANNED),
-  title: requiredText("Activity", 160),
-  description: optionalText(2000),
-  placeId: idSchema.optional(),
-  sortOrder: z.coerce.number().int().min(0).default(0),
-  startAt: z.coerce.date().optional(),
-  endAt: z.coerce.date().optional(),
-  costCents: amountCentsSchema.optional(),
 });
 
 export const revisitDecisionSchema = z.object({
@@ -230,7 +200,7 @@ export const actualActivitySchema = z.object({
 // --- Blind individual review -------------------------------------------------
 
 /** A single 1–10 score. Category scores arrive as `score:<categoryId>` fields. */
-export const reviewScore = z
+const reviewScore = z
   .coerce.number()
   .int("Use a whole number.")
   .min(SCORE_MIN, `Scores run ${SCORE_MIN}–${SCORE_MAX}.`)
@@ -299,8 +269,6 @@ export const photoCaptionSchema = z.object({
 });
 
 export type DatePlanInput = z.infer<typeof datePlanSchema>;
-export type DateCompletionInput = z.infer<typeof dateCompletionSchema>;
-export type DateActivityInput = z.infer<typeof dateActivitySchema>;
 export type TransitionDateInput = z.infer<typeof transitionDateSchema>;
 export type DateBasicsInput = z.infer<typeof dateBasicsSchema>;
 export type DateBudgetInput = z.infer<typeof dateBudgetSchema>;

@@ -6,14 +6,7 @@ import { redirect } from "next/navigation";
 import { errorState, successState, type ActionState } from "@/lib/utils/result";
 import { idSchema, toFieldErrors } from "@/lib/validation/common";
 import { customPlaceSchema, selectPlaceSchema } from "@/lib/validation/place";
-import {
-  clearDatePlannedPlace,
-  createCustomPlace,
-  saveAndFavorite,
-  setActivityPlace,
-  setDatePlannedPlace,
-  toggleFavorite,
-} from "@/server/services/place-service";
+import { createCustomPlace, saveAndFavorite, setDatePlannedPlace, toggleFavorite } from "@/server/services/place-service";
 import { formValues, toActionError } from "@/server/actions/_helpers";
 
 type FavoriteData = { placeId: string; favorite: boolean };
@@ -85,35 +78,4 @@ export async function selectPlaceForDateAction(
     redirect(redirectTo);
   }
   return successState(undefined, "Place chosen.");
-}
-
-export async function clearDatePlaceAction(
-  _prev: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
-  const dateId = idSchema.parse(formData.get("dateId"));
-  try {
-    await clearDatePlannedPlace(dateId);
-  } catch (error) {
-    return toActionError(error);
-  }
-  revalidatePath(`/plan/${dateId}`);
-  return successState(undefined, "Place removed.");
-}
-
-export async function setActivityPlaceAction(
-  _prev: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
-  const dateId = idSchema.parse(formData.get("dateId"));
-  const activityId = idSchema.parse(formData.get("activityId"));
-  const raw = formData.get("savedPlaceId");
-  const savedPlaceId = typeof raw === "string" && raw ? raw : null;
-  try {
-    await setActivityPlace(dateId, activityId, savedPlaceId);
-  } catch (error) {
-    return toActionError(error);
-  }
-  revalidatePath(`/plan/${dateId}`);
-  return successState(undefined, "Saved.");
 }

@@ -6,7 +6,6 @@ export const arcadeSchema = z.object({
   phase: z.enum(["move", "rotate", "reveal", "choose"]),
   data: z.record(z.union([z.number().finite(), z.string().max(1000), z.array(z.number()).max(100), z.array(z.string()).max(100)])),
 });
-export type ArcadeKind = z.infer<typeof arcadeKind>;
 export type ArcadeState = z.infer<typeof arcadeSchema>;
 export const arcadeMove = z.discriminatedUnion("type", [
   z.object({ type: z.literal("place"), cell: z.number().int().min(0).max(99), mark: z.enum(["S", "O", "X"]).optional() }),
@@ -19,7 +18,7 @@ export const arcadeMove = z.discriminatedUnion("type", [
 ]);
 export type ArcadeMove = z.infer<typeof arcadeMove>;
 export type Side = 0 | 1;
-export type Outcome = Side | "draw";
+type Outcome = Side | "draw";
 export interface ArcadeTurn { state: ArcadeState; outcome?: Outcome }
 export const opponent = (side: Side): Side => side === 0 ? 1 : 0;
 export const numberData = (state: ArcadeState, key: string) => Number(state.data[key] ?? 0);

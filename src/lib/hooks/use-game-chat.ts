@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { togetherFetch, transientTogetherError } from "@/lib/together/client";
 import { retryDelay } from "@/lib/together/recovery";
 
-export interface GameChatMessage { id: string; text: string; mine: boolean; delivered: boolean }
+interface GameChatMessage { id: string; text: string; mine: boolean; delivered: boolean }
 interface Signal { id: string; sessionId: string; targetSessionId: string | null; kind: "hello" | "offer" | "answer" | "ice"; payload: RTCSessionDescriptionInit | RTCIceCandidateInit }
 interface Snapshot { active: boolean; iceServers: RTCIceServer[]; signals: Signal[] }
 const endpoint = "/api/together/games/chat";

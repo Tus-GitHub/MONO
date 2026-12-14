@@ -10,5 +10,3 @@ export const DEFAULT_REVIEW_CATEGORIES = [
   { key: "fun", label: "Fun", description: "How much fun you actually had" },
   { key: "value", label: "Value for money", description: "Whether it felt worth what it cost" },
 ] as const;
-
-export type DefaultReviewCategory = (typeof DEFAULT_REVIEW_CATEGORIES)[number];

@@ -1,7 +1,7 @@
 import { DateStatus, ReminderKind } from "@prisma/client";
 
-export type ReminderStage = "scheduled" | "due" | "sent" | "dismissed" | "expired";
-export const REMINDER_STALE_MS = 2 * 86_400_000;
+type ReminderStage = "scheduled" | "due" | "sent" | "dismissed" | "expired";
+const REMINDER_STALE_MS = 2 * 86_400_000;
 export function reminderStage(row: { scheduledFor: Date; sentAt?: Date | null; dismissedAt?: Date | null }, now = new Date()): ReminderStage {
   if (row.dismissedAt) return "dismissed";
   if (row.sentAt) return "sent";

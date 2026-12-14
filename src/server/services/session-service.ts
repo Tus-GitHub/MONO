@@ -9,7 +9,7 @@ import { hashPassword, passwordSchema, verifyPassword } from "@/lib/auth/passwor
 import { AuthenticationError, NotFoundError, ValidationError } from "@/lib/errors";
 
 /** Uncached authorization for security mutations, independent of React's per-request cache. */
-export async function assertAuthSession(tx: Prisma.TransactionClient, payload: SessionPayload) {
+async function assertAuthSession(tx: Prisma.TransactionClient, payload: SessionPayload) {
   await tx.$queryRaw`SELECT "id" FROM "users" WHERE "id" = ${payload.userId} FOR UPDATE`;
   const session = await tx.authSession.findFirst({ where: {
     id: payload.sessionId, userId: payload.userId, tokenVersion: payload.tokenVersion,
@@ -44,7 +44,7 @@ export async function getPasswordSettings(): Promise<{ hasPassword: boolean }> {
   return { hasPassword: Boolean(user.passwordHash) };
 }
 
-export type RevokeSessionsInput = { action: "revoke"; sessionId: string } | { action: "revoke-others" | "revoke-all" };
+type RevokeSessionsInput = { action: "revoke"; sessionId: string } | { action: "revoke-others" | "revoke-all" };
 
 export async function revokeAuthSessions(input: RevokeSessionsInput): Promise<{ clearCookie: boolean }> {
   const payload = await requireAuthSession();

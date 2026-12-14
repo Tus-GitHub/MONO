@@ -5,7 +5,7 @@ import { prisma } from "@/lib/db/prisma";
 import { AuthenticationError } from "@/lib/errors";
 import { privateCrypto } from "@/lib/privacy/server";
 
-export const normalizeAccountEmail = (email: string) => email.trim().toLowerCase();
+const normalizeAccountEmail = (email: string) => email.trim().toLowerCase();
 export const emailFingerprint = (email: string) => privateCrypto().lookup(normalizeAccountEmail(email), "identity:email");
 
 /** Signup, deletion and moderation share this lock, including before an account exists. */

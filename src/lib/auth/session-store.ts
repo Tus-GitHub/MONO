@@ -6,7 +6,7 @@ import { AuthenticationError } from "@/lib/errors";
 import { SESSION_MAX_AGE_SECONDS, SESSION_ONLY_MAX_AGE_SECONDS, type SessionPayload } from "./session";
 
 /** Store only a coarse browser/platform label; never persist IPs, raw agents or bearer tokens. */
-export function sessionDeviceLabel(agent: string | null): string {
+function sessionDeviceLabel(agent: string | null): string {
   const ua = (agent ?? "").slice(0, 512);
   const browser = /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /(?:Chrome|CriOS)\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Browser";
   const platform = /Android/.test(ua) ? "Android" : /iPhone|iPad|iPod/.test(ua) ? "iOS" : /Windows/.test(ua) ? "Windows" : /Macintosh|Mac OS/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : null;

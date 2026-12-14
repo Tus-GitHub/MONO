@@ -17,13 +17,7 @@ import {
   setPushSubscription,
   updateNotificationPrefs,
 } from "@/server/services/notification-preference-service";
-import {
-  clearCustomReminder,
-  dismissReminder,
-  dispatchDueReminders,
-  setCustomReminder,
-  snoozeReminder,
-} from "@/server/services/reminder-service";
+import { clearCustomReminder, setCustomReminder } from "@/server/services/reminder-service";
 import { toActionError } from "@/server/actions/_helpers";
 import { requireAuthSession } from "@/server/services/session-service";
 
@@ -83,52 +77,6 @@ export async function savePushSubscriptionAction(
   }
   revalidatePath("/settings/notifications");
   return successState(undefined, parsed ? "Browser notifications on." : "Browser notifications off.");
-}
-
-/**
- * Deliver any reminders that have come due for the signed-in user. Called on a gentle client
- * timer so reminders aren't stuck until someone happens to open Home. Idempotent, cheap, and
- * safe to call often — `dispatchDueReminders` de-dupes and only writes when something is due.
- */
-export async function dispatchMyRemindersAction(): Promise<{ delivered: number }> {
-  try {
-    const user = await requireUser();
-    const delivered = await dispatchDueReminders(user.id);
-    if (delivered > 0) revalidatePath("/", "layout");
-    return { delivered };
-  } catch {
-    return { delivered: 0 };
-  }
-}
-
-export async function dismissReminderAction(
-  _prev: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
-  const user = await requireUser();
-  const id = idSchema.parse(formData.get("id"));
-  try {
-    await dismissReminder(id, user.id);
-  } catch (error) {
-    return toActionError(error);
-  }
-  revalidatePath("/notifications");
-  return successState(undefined, "Dismissed.");
-}
-
-export async function snoozeReminderAction(
-  _prev: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
-  const user = await requireUser();
-  const id = idSchema.parse(formData.get("id"));
-  try {
-    await snoozeReminder(id, user.id);
-  } catch (error) {
-    return toActionError(error);
-  }
-  revalidatePath("/notifications");
-  return successState(undefined, "We'll remind you tomorrow.");
 }
 
 // `at` is the raw <input type="datetime-local"> value: "YYYY-MM-DDTHH:mm" (no offset).

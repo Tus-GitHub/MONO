@@ -2,7 +2,7 @@
  * Journal-style reflection prompts. Every one is optional — they are invitations to write,
  * not fields to fill. The `field` maps to a `DateReview` column and a form input name.
  */
-export interface ReflectionPrompt {
+interface ReflectionPrompt {
   key: string;
   field: "lovedText" | "betterText" | "rememberText" | "unexpectedText";
   question: string;

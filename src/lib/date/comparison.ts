@@ -4,7 +4,7 @@
  * a surprise. No framing here; the component decides how warmly to tell it.
  */
 
-export interface ComparisonInput {
+interface ComparisonInput {
   plannedTime: string | null;
   actualTime: string | null;
   plannedPlace: string | null;
@@ -17,13 +17,13 @@ export interface ComparisonInput {
   extraActivities: string[];
 }
 
-export interface FieldDiff<T> {
+interface FieldDiff<T> {
   planned: T;
   actual: T;
   changed: boolean;
 }
 
-export interface ActivityDiff {
+interface ActivityDiff {
   recorded: boolean;
   planned: string[];
   actual: string[];
@@ -32,7 +32,7 @@ export interface ActivityDiff {
   added: string[];
 }
 
-export type Divergence = "as-planned" | "adjusted" | "improvised";
+type Divergence = "as-planned" | "adjusted" | "improvised";
 
 export interface Comparison {
   time: FieldDiff<string | null>;

@@ -37,11 +37,3 @@ export async function updateUserSettings(
   });
   return input;
 }
-
-export async function setUserTheme(userId: string, theme: Theme): Promise<void> {
-  await prisma.user.update({
-    where: { id: userId },
-    data: { theme },
-    select: { id: true },
-  });
-}

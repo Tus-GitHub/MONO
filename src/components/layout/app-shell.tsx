@@ -10,7 +10,7 @@ import { TogetherProvider } from "@/components/together/together-provider";
 import { AppFrame } from "@/components/layout/app-frame";
 import type { SessionUser } from "@/lib/auth/current-user";
 
-export interface ShellPerson {
+interface ShellPerson {
   name: string;
   avatarUrl?: string | null;
 }

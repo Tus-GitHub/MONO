@@ -1,14 +1,14 @@
 type Timestamp = Date | string | null;
 const millis = (value: Date | string) => new Date(value).getTime();
 
-export type CapabilityState = "available" | "consumed" | "revoked" | "expired";
+type CapabilityState = "available" | "consumed" | "revoked" | "expired";
 export function capabilityState(input: { expiresAt: Date | string; usedAt?: Timestamp; revokedAt?: Timestamp }, now = new Date()): CapabilityState {
   if (input.usedAt) return "consumed";
   if (input.revokedAt) return "revoked";
   return millis(input.expiresAt) <= now.getTime() ? "expired" : "available";
 }
 
-export type SessionState = "active" | "revoked" | "expired" | "invalidated";
+type SessionState = "active" | "revoked" | "expired" | "invalidated";
 export function sessionState(input: { expiresAt: Date; revokedAt: Date | null; tokenVersion: number; user: { deletedAt?: Date | null; tokenVersion: number } }, now = new Date()): SessionState {
   if (input.user.deletedAt || input.tokenVersion !== input.user.tokenVersion) return "invalidated";
   if (input.revokedAt) return "revoked";

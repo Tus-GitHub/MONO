@@ -6,7 +6,7 @@ import type { IconName } from "@/components/ui/icon";
  * is invented for effect.
  */
 
-export type MilestoneKind =
+type MilestoneKind =
   | "first-date"
   | "nth-date"
   | "first-city"
@@ -20,7 +20,7 @@ export interface Milestone {
   icon: IconName;
 }
 
-export interface MilestoneInput {
+interface MilestoneInput {
   id: string;
   dateYmd: string | null; // YYYY-MM-DD
   placeId: string | null;
@@ -31,7 +31,7 @@ export interface MilestoneInput {
 
 const NTH: number[] = [5, 10, 25, 50, 75, 100, 150, 200, 250];
 
-export function ordinalSuffix(n: number): string {
+function ordinalSuffix(n: number): string {
   const mod100 = n % 100;
   if (mod100 >= 11 && mod100 <= 13) return "th";
   switch (n % 10) {
@@ -50,7 +50,7 @@ export function ordinalLabel(n: number): string {
   return `${n}${ordinalSuffix(n)}`;
 }
 
-export interface MilestoneResult {
+interface MilestoneResult {
   /** dateId → up to two milestones, most notable first. */
   byId: Map<string, Milestone[]>;
   /** dateId → chronological position among all completed dates (1 = first). */

@@ -2,9 +2,9 @@ import { PlaceCategory } from "@prisma/client";
 
 import type { IconName } from "@/components/ui/icon";
 
-export type ExploreKind = "category" | "curated" | "custom";
+type ExploreKind = "category" | "curated" | "custom";
 
-export interface ExploreCategory {
+interface ExploreCategory {
   key: string;
   label: string;
   icon: IconName;

@@ -29,38 +29,6 @@ export function CreateSpaceButton() {
   );
 }
 
-export function CreateCoupleForm() {
-  const [state, action] = useActionState(createCoupleAction, idleState);
-  const fieldErrors = state.status === "error" ? state.fieldErrors : undefined;
-
-  return (
-    <form action={action} className="space-y-4" noValidate>
-      <PendingFields className="space-y-4">
-        <BrowserTimezoneInput />
-        <FormFeedback state={state} />
-
-        <Field
-          label="Space name"
-          htmlFor="name"
-          hint="Optional — e.g. your names or a nickname."
-          errors={fieldErrors?.name}
-        >
-          <Input id="name" name="name" placeholder="Us" />
-        </Field>
-
-        <Field label="Anniversary" htmlFor="anniversaryAt" hint="Optional." errors={fieldErrors?.anniversaryAt}>
-          <Input id="anniversaryAt" name="anniversaryAt" type="date" />
-        </Field>
-
-        <SubmitButton className="w-full" pendingText="Creating…">
-          Create our space
-        </SubmitButton>
-      </PendingFields>
-      <ConnectionPendingHelp />
-    </form>
-  );
-}
-
 export function JoinCoupleForm() {
   const [state, action] = useActionState(joinCoupleAction, idleState);
   const fieldErrors = state.status === "error" ? state.fieldErrors : undefined;

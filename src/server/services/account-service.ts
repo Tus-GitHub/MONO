@@ -16,7 +16,7 @@ import { emailFingerprint, lockRegistrationEmail } from "@/lib/auth/registration
 // Data export (part 6) — everything the couple has put in, as plain JSON.
 // ---------------------------------------------------------------------------
 
-export interface CoupleExport {
+interface CoupleExport {
   exportedAt: string;
   format: "mono.couple.v1";
   couple: unknown;

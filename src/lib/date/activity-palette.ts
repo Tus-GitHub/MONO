@@ -1,7 +1,7 @@
 import type { IconName } from "@/components/ui/icon";
 
 /** Quick-add activity presets. `custom` is handled separately by a free-text field. */
-export interface ActivityPreset {
+interface ActivityPreset {
   key: string;
   title: string;
   icon: IconName;

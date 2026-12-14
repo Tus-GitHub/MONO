@@ -5,7 +5,7 @@ import { haversineKm } from "@/lib/utils/geo";
 
 const ORIGIN = "https://photon.komoot.io";
 // Common transposition: without this, the geocoder matches an unrelated City Mall abroad.
-export const locationQuery = (value: string) => value.trim().slice(0, 120).replace(/\bguar city\b/gi, "Gaur City");
+const locationQuery = (value: string) => value.trim().slice(0, 120).replace(/\bguar city\b/gi, "Gaur City");
 const TAGS: Partial<Record<PlaceCategory, string[]>> = {
   RESTAURANT: ["amenity.restaurant", "amenity.fast_food", "amenity.food_court"],
   CAFE: ["amenity.cafe", "amenity.ice_cream"], BAR: ["amenity.bar", "amenity.pub", "amenity.biergarten"],

@@ -1,4 +1,4 @@
-import { ExpenseCategory, ExpensePayer } from "@prisma/client";
+import { ExpenseCategory } from "@prisma/client";
 
 export const EXPENSE_CATEGORY_LABEL: Record<ExpenseCategory, string> = {
   FOOD: "Food",
@@ -38,19 +38,4 @@ export const EXPENSE_CATEGORY_COLOR: Record<ExpenseCategory, string> = {
   OTHER: "bg-line-strong",
 };
 
-/** Canonical labels (owner's frame). Forms use viewer-relative "me / partner" instead. */
-export const EXPENSE_PAYER_LABEL: Record<ExpensePayer, string> = {
-  SHARED: "Split evenly",
-  OWNER: "One of you",
-  PARTNER: "The other",
-  CUSTOM: "Custom split",
-};
-
 export type PayerFacing = "me" | "partner" | "shared" | "custom";
-
-export const PAYER_FACING_LABEL: Record<PayerFacing, string> = {
-  me: "You",
-  partner: "Partner",
-  shared: "Split",
-  custom: "Custom",
-};

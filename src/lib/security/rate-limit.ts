@@ -17,7 +17,7 @@ export { rateLimit, type RateLimitResult };
  */
 
 /** A per-request identity for a limiter tag: the client IP behind the proxy, plus the tag. */
-export async function clientKey(tag: string): Promise<string> {
+async function clientKey(tag: string): Promise<string> {
   const h = await headers();
   const ip =
     h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
