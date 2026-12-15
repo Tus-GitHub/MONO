@@ -908,6 +908,32 @@ html[data-kb="open"] .mono-call-panel > .scroll-area {
   .mono-typing-dots > i { animation: mono-dot 1.1s var(--ease-in-out) infinite; }
   .mono-typing-dots > i:nth-child(2) { animation-delay: 120ms; }
   .mono-typing-dots > i:nth-child(3) { animation-delay: 240ms; }
+
+  /* Touch feedback: phones have no hover, so a press is the only "it heard me" signal. */
+  .press { transition: transform var(--dur-1) var(--ease-out); }
+  .press:active { transform: scale(0.97); }
+
+  /* One-time light sweep across a primary call-to-action. */
+  @keyframes mono-sheen { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(260%) skewX(-18deg); } }
+  .mono-sheen { position: relative; overflow: hidden; }
+  .mono-sheen::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; pointer-events: none;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--primary-fg) 38%, transparent), transparent);
+    transform: translateX(-130%) skewX(-18deg); animation: mono-sheen 1.1s var(--ease-out) 900ms 1 both; }
+
+  /* Stat-tile icons pop in, one after another. A tile still waiting to be revealed (below the
+     fold) holds its icon until it appears. */
+  @keyframes mono-icon-in { 0% { transform: scale(0.35) rotate(-14deg); opacity: 0; } 60% { transform: scale(1.14) rotate(3deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+  .mono-icon-in { animation: mono-icon-in 520ms var(--ease-spring) both; }
+  .mono-tiles > :nth-child(2) .mono-icon-in { animation-delay: 70ms; }
+  .mono-tiles > :nth-child(3) .mono-icon-in { animation-delay: 140ms; }
+  .mono-tiles > :nth-child(4) .mono-icon-in { animation-delay: 210ms; }
+  .mono-tiles > :nth-child(5) .mono-icon-in { animation-delay: 280ms; }
+  .mono-tiles > :nth-child(6) .mono-icon-in { animation-delay: 350ms; }
+  [data-reveal="wait"] .mono-icon-in { animation: none; opacity: 0; }
+
+  /* A cover photo settles in once, as if the camera pulled back. */
+  @keyframes mono-settle { from { transform: scale(1.07); } to { transform: none; } }
+  .mono-settle { animation: mono-settle 1.3s var(--ease-out) both; }
 }
 .mono-typing-dots { display: inline-flex; gap: 2px; margin-left: 2px; vertical-align: middle; }
 .mono-typing-dots > i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .7; }

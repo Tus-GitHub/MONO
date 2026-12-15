@@ -109,6 +109,13 @@ API, **no animation library** (the Motion library was tried first and removed: i
   (online ping ring), `.mono-typing-dots` (chat header "Typing…"), `.anim-heartbeat` (couple
   "together" badge; countdown clock when the date is today / happening now). `Reveal` also wraps
   the memories photo wall; `AnimatedNumber` the couple-header figures.
+- Phone / touch polish (same block): `.press` (cards, rows, header links and bottom-nav tabs shrink
+  slightly while pressed, since touch has no hover), `.mono-sheen` (one light sweep across the
+  home "Plan a date" button), `.mono-icon-in` + `.mono-tiles` (stat-tile icons pop in one after
+  another; a tile still hidden by `Reveal` carries `data-reveal="wait"` and holds its icon until it
+  appears), `.mono-settle` (home date cover pulls back once), drifting glow blobs in the home
+  header (`anim-drift`, as on the landing page), and a bottom-nav indicator that grows with an
+  icon pop on the newly active tab.
 
 All three skip `prefers-reduced-motion`, animate only `transform`/`opacity`, and are shown in
 the `/style` gallery. Cost: about 1–2 KB gz in total; whole-app JS is unchanged.

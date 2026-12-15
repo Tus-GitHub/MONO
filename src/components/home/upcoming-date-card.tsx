@@ -28,6 +28,7 @@ export function UpcomingDateCard({ date }: { date: UpcomingDateView }) {
             aspect="16 / 9"
             sizes="(min-width: 1024px) 640px, 100vw"
             fill
+            className="mono-settle"
           />
         ) : (
           <div className="grid size-full place-items-center bg-linear-to-br from-primary-tint via-surface to-accent-tint">

@@ -42,7 +42,7 @@ export function PartnerActivity({ activity }: { activity: PartnerActivityData })
           <li key={`${item.dateId}-${item.summary}`}>
             <Link
               href={`/dates/${item.dateId}`}
-              className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-paper/70"
+              className="press flex items-center gap-3 px-4 py-3 transition-colors hover:bg-paper/70"
             >
               <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-accent-tint text-accent">
                 <Icon name="pencil" size="sm" />

@@ -430,10 +430,21 @@ export function StyleGallery() {
             <span>Typing<span className="mono-typing-dots" aria-hidden="true"><i /><i /><i /></span></span>
             <Icon name="heart" className="anim-heartbeat text-primary" />
           </div>
-          <Reveal className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {["One", "Two", "Three", "Four", "Five", "Six"].map((label) => (
-              <div key={label} className="rounded-xl border border-line bg-surface p-4 text-sm text-ink">
-                {label}
+          <div className="flex flex-wrap items-center gap-3">
+            <a href="#press" className="press mono-sheen inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-primary-fg shadow-xs">
+              <Icon name="plus" size="xs" /> Plan a date (sheen + press)
+            </a>
+            <a href="#press" className="press inline-flex min-h-10 items-center rounded-lg border border-line bg-surface px-4 text-sm text-ink">
+              Press me
+            </a>
+          </div>
+          <Reveal className="mono-tiles grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {(["calendarCheck", "mapPin", "compass", "star", "sparkles", "images"] as const).map((icon, index) => (
+              <div key={icon} className="rounded-xl border border-line bg-surface p-4 text-sm text-ink">
+                <span className="mono-icon-in grid size-8 place-items-center rounded-lg bg-primary-tint text-primary">
+                  <Icon name={icon} size="sm" />
+                </span>
+                <p className="mt-3 font-display text-xl font-semibold">{(index + 1) * 12}</p>
               </div>
             ))}
           </Reveal>

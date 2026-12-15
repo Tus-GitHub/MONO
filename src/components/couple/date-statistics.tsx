@@ -21,7 +21,7 @@ function Stat({
 }) {
   return (
     <div className="rounded-xl border border-line bg-surface p-4">
-      <span className="grid size-8 place-items-center rounded-lg bg-primary-tint text-primary">
+      <span className="mono-icon-in grid size-8 place-items-center rounded-lg bg-primary-tint text-primary">
         <Icon name={icon} size="sm" />
       </span>
       <p className="mt-3 font-display text-xl font-semibold text-ink">{value}</p>
@@ -81,7 +81,7 @@ export function DateStatistics({
     <section className="space-y-3">
       <h2 className="font-display text-lg font-medium text-ink">By the numbers</h2>
 
-      <Reveal className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <Reveal className="mono-tiles grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Stat icon="calendarCheck" value={<AnimatedNumber value={stats.completedDates} />} label="dates completed" hint={`of ${stats.totalDates} total`} />
         <Stat icon="mapPin" value={<AnimatedNumber value={stats.placesVisited} />} label="places visited" />
         <Stat icon="compass" value={<AnimatedNumber value={stats.citiesVisited} />} label="cities visited" />

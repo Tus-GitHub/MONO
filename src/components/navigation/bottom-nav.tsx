@@ -60,7 +60,7 @@ function Tab({
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "tap relative flex flex-col items-center justify-center gap-1 rounded-lg text-2xs font-medium transition-colors",
+        "tap press relative flex flex-col items-center justify-center gap-1 rounded-lg text-2xs font-medium transition-colors",
         focusRing,
         active ? "text-primary" : "text-muted",
       )}
@@ -68,11 +68,11 @@ function Tab({
       <span
         aria-hidden="true"
         className={cn(
-          "absolute top-0 h-0.5 w-6 rounded-full bg-primary transition-opacity duration-fast",
-          active ? "opacity-100" : "opacity-0",
+          "absolute top-0 h-0.5 w-6 rounded-full bg-primary transition-[opacity,transform] duration-base ease-spring",
+          active ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0",
         )}
       />
-      <Icon name={item.icon} size="md" className={active ? "text-primary" : "text-faint"} />
+      <Icon name={item.icon} size="md" className={active ? "motion-safe:anim-pop text-primary" : "text-faint"} />
       <span className="max-w-full text-center [overflow-wrap:anywhere]">{item.short}</span>
     </Link>
   );

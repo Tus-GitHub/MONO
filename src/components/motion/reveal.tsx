@@ -36,8 +36,9 @@ export function Reveal({
     );
     if (pending.length === 0) return;
 
-    const hide = (el: HTMLElement) => { el.style.opacity = "0"; el.style.transform = "translateY(0.875rem)"; };
-    const clear = (el: HTMLElement) => { el.style.opacity = ""; el.style.transform = ""; };
+    // `data-reveal="wait"` lets CSS hold a tile's own entrance effects until it is revealed.
+    const hide = (el: HTMLElement) => { el.style.opacity = "0"; el.style.transform = "translateY(0.875rem)"; el.dataset.reveal = "wait"; };
+    const clear = (el: HTMLElement) => { el.style.opacity = ""; el.style.transform = ""; delete el.dataset.reveal; };
     pending.forEach(hide);
 
     let batch = 0;

@@ -90,7 +90,7 @@ export function PhotoWall({
             type="button"
             onClick={() => setOpen(index)}
             aria-label={`Open photo from ${photo.dateTitle}`}
-            className="cv-auto group relative block w-full overflow-hidden rounded-xl border border-line break-inside-avoid"
+            className="press cv-auto group relative block w-full overflow-hidden rounded-xl border border-line break-inside-avoid"
           >
             <Photo
               thumbUrl={photo.thumbUrl}

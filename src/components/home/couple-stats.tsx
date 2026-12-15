@@ -27,7 +27,7 @@ function Tile({
 
   return (
     <div className="rounded-xl border border-line bg-surface p-4 shadow-xs transition-[transform,box-shadow,border-color] duration-fast ease-out hover:-translate-y-0.5 hover:border-line-strong hover:shadow-sm">
-      <span className={`grid size-8 place-items-center rounded-lg ${toneClass}`}>
+      <span className={`mono-icon-in grid size-8 place-items-center rounded-lg ${toneClass}`}>
         <Icon name={icon} size="sm" />
       </span>
       <p className="mt-3 font-display text-xl font-semibold text-ink">{value}</p>
@@ -51,7 +51,7 @@ export function CoupleStats({ stats }: { stats: CoupleStatsView }) {
           className="rounded-2xl border border-line"
         />
       ) : null}
-      <Reveal className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <Reveal className="mono-tiles grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Tile icon="calendarCheck" value={<AnimatedNumber value={stats.datesTogether} />} label="dates together" tone="primary" />
         <Tile icon="mapPin" value={<AnimatedNumber value={stats.placesVisited} />} label="places you've been" tone="accent" />
         <Tile icon="compass" value={<AnimatedNumber value={stats.citiesExplored} />} label="cities explored" tone="success" />
