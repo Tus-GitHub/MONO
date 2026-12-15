@@ -17,6 +17,9 @@ const schema = z.object({
 
   DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
   SHADOW_DATABASE_URL: z.string().optional(),
+  // Opt-in for self-hosted production servers whose Postgres runs on the same machine.
+  // Leave unset on Vercel so a localhost DATABASE_URL still fails fast there.
+  ALLOW_LOCAL_DATABASE: booleanish.default("false"),
 
   AUTH_SECRET: z.string().min(32, "AUTH_SECRET must be at least 32 characters"),
   DATA_ENCRYPTION_KEY: z.string().default(""),
@@ -97,7 +100,7 @@ const productionSafe = schema.superRefine((v, ctx) => {
   if (/dev-insecure|change-?me|example|test-secret/i.test(v.AUTH_SECRET)) {
     ctx.addIssue({ code: "custom", path: ["AUTH_SECRET"], message: "looks like a placeholder — set a real 32+ char secret in production" });
   }
-  if (/localhost|127\.0\.0\.1/.test(v.DATABASE_URL)) {
+  if (!v.ALLOW_LOCAL_DATABASE && /localhost|127\.0\.0\.1/.test(v.DATABASE_URL)) {
     ctx.addIssue({ code: "custom", path: ["DATABASE_URL"], message: "points at localhost in production" });
   }
   if (v.APP_URL.startsWith("http://") && !v.APP_URL.includes("localhost")) {
