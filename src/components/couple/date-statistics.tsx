@@ -1,5 +1,9 @@
+import type { ReactNode } from "react";
+
 import Link from "@/components/ui/app-link";
 
+import { AnimatedNumber } from "@/components/motion/animated-number";
+import { Reveal } from "@/components/motion/reveal";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { formatMoney, formatWallDate } from "@/lib/utils/format";
 import type { DateStatistics as Stats, RatedDateRef } from "@/server/services/couple-insights-service";
@@ -11,7 +15,7 @@ function Stat({
   hint,
 }: {
   icon: IconName;
-  value: string | number;
+  value: ReactNode;
   label: string;
   hint?: string;
 }) {
@@ -66,7 +70,7 @@ export function DateStatistics({
   const avg =
     stats.averageCoupleScore != null
       ? {
-          value: stats.averageCoupleScore.toFixed(1),
+          value: <AnimatedNumber value={stats.averageCoupleScore} decimals={1} />,
           hint: `across ${stats.scoredDateCount} rated ${
             stats.scoredDateCount === 1 ? "date" : "dates"
           }`,
@@ -77,10 +81,10 @@ export function DateStatistics({
     <section className="space-y-3">
       <h2 className="font-display text-lg font-medium text-ink">By the numbers</h2>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <Stat icon="calendarCheck" value={stats.completedDates} label="dates completed" hint={`of ${stats.totalDates} total`} />
-        <Stat icon="mapPin" value={stats.placesVisited} label="places visited" />
-        <Stat icon="compass" value={stats.citiesVisited} label="cities visited" />
+      <Reveal className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <Stat icon="calendarCheck" value={<AnimatedNumber value={stats.completedDates} />} label="dates completed" hint={`of ${stats.totalDates} total`} />
+        <Stat icon="mapPin" value={<AnimatedNumber value={stats.placesVisited} />} label="places visited" />
+        <Stat icon="compass" value={<AnimatedNumber value={stats.citiesVisited} />} label="cities visited" />
         <Stat icon="star" value={avg.value} label="average couple score" hint={avg.hint} />
         <Stat
           icon="sparkles"
@@ -106,7 +110,7 @@ export function DateStatistics({
           label="total recorded spend"
           hint={moneyHidden ? "you hid money figures" : undefined}
         />
-      </div>
+      </Reveal>
 
       {stats.highestRatedDate ? (
         <div className="space-y-2">

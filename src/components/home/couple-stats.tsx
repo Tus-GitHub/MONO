@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { AnimatedNumber } from "@/components/motion/animated-number";
+import { Reveal } from "@/components/motion/reveal";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { Photo } from "@/components/ui/photo";
 import { PLACE_CATEGORY_VIBE } from "@/lib/date/place-category";
@@ -49,13 +51,13 @@ export function CoupleStats({ stats }: { stats: CoupleStatsView }) {
           className="rounded-2xl border border-line"
         />
       ) : null}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <Tile icon="calendarCheck" value={stats.datesTogether} label="dates together" tone="primary" />
-        <Tile icon="mapPin" value={stats.placesVisited} label="places you've been" tone="accent" />
-        <Tile icon="compass" value={stats.citiesExplored} label="cities explored" tone="success" />
+      <Reveal className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <Tile icon="calendarCheck" value={<AnimatedNumber value={stats.datesTogether} />} label="dates together" tone="primary" />
+        <Tile icon="mapPin" value={<AnimatedNumber value={stats.placesVisited} />} label="places you've been" tone="accent" />
+        <Tile icon="compass" value={<AnimatedNumber value={stats.citiesExplored} />} label="cities explored" tone="success" />
         <Tile
           icon="star"
-          value={stats.averageScore10 != null ? stats.averageScore10.toFixed(1) : "—"}
+          value={stats.averageScore10 != null ? <AnimatedNumber value={stats.averageScore10} decimals={1} /> : "—"}
           label="how you rate them"
           tone="rating"
         />
@@ -67,8 +69,8 @@ export function CoupleStats({ stats }: { stats: CoupleStatsView }) {
           label="your kind of date"
           tone="accent"
         />
-        <Tile icon="images" value={stats.memoriesKept} label="memories kept" tone="primary" />
-      </div>
+        <Tile icon="images" value={<AnimatedNumber value={stats.memoriesKept} />} label="memories kept" tone="primary" />
+      </Reveal>
     </section>
   );
 }

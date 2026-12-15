@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { MemoriesNav } from "@/components/memories/memories-nav";
 import { MemoryTimelineItem } from "@/components/memories/memory-timeline-item";
+import { Reveal } from "@/components/motion/reveal";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { PlanDateButton } from "@/components/navigation/plan-date-button";
@@ -81,7 +82,7 @@ export default async function MemoryTimelinePage() {
                 <h2 className="font-display text-xs font-semibold uppercase tracking-wide text-muted">
                   {group.year}
                 </h2>
-                <ol className="space-y-6 border-l border-line pl-1">
+                <Reveal as="ol" className="space-y-6 border-l border-line pl-1">
                   {group.items.map((item) => (
                     <MemoryTimelineItem
                       key={item.id}
@@ -90,7 +91,7 @@ export default async function MemoryTimelinePage() {
                       milestones={item.milestones}
                     />
                   ))}
-                </ol>
+                </Reveal>
               </section>
             ))}
           </div>

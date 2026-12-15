@@ -4,6 +4,9 @@ import { useState, type ReactNode } from "react";
 import { DateStatus } from "@prisma/client";
 
 import { Logo, AmorMark } from "@/components/layout/logo";
+import { AnimatedNumber } from "@/components/motion/animated-number";
+import { burstHearts } from "@/components/motion/heart-burst";
+import { Reveal } from "@/components/motion/reveal";
 import { Alert } from "@/components/ui/alert";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge, DateStatusBadge } from "@/components/ui/badge";
@@ -399,6 +402,33 @@ export function StyleGallery() {
             &ldquo;reduce motion&rdquo; in your OS and every animation and transition drops to
             near-zero — one global rule.
           </p>
+          <p className="text-sm text-muted">
+            Motion library (2026-12-15): numbers count up when first seen, lists below the fold
+            rise in one after another, and a favourite sends up a few hearts. All skip reduced motion.
+          </p>
+          <div className="flex items-center gap-4">
+            <span className="font-display text-2xl font-semibold text-ink">
+              <AnimatedNumber value={128} />
+            </span>
+            <span className="font-display text-2xl font-semibold text-ink">
+              <AnimatedNumber value={8.6} decimals={1} />
+            </span>
+            <button
+              type="button"
+              aria-label="Show heart burst"
+              onClick={(event) => burstHearts(event.currentTarget)}
+              className="inline-flex size-10 items-center justify-center rounded-full text-primary"
+            >
+              <Icon name="heart" />
+            </button>
+          </div>
+          <Reveal className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {["One", "Two", "Three", "Four", "Five", "Six"].map((label) => (
+              <div key={label} className="rounded-xl border border-line bg-surface p-4 text-sm text-ink">
+                {label}
+              </div>
+            ))}
+          </Reveal>
         </Section>
       </main>
 

@@ -100,7 +100,9 @@ const productionSafe = schema.superRefine((v, ctx) => {
   if (/dev-insecure|change-?me|example|test-secret/i.test(v.AUTH_SECRET)) {
     ctx.addIssue({ code: "custom", path: ["AUTH_SECRET"], message: "looks like a placeholder — set a real 32+ char secret in production" });
   }
-  if (!v.ALLOW_LOCAL_DATABASE && /localhost|127\.0\.0\.1/.test(v.DATABASE_URL)) {
+  // The opt-in is ignored on Vercel so a stray ALLOW_LOCAL_DATABASE there still fails fast.
+  const allowLocalDatabase = v.ALLOW_LOCAL_DATABASE && !process.env.VERCEL;
+  if (!allowLocalDatabase && /localhost|127\.0\.0\.1/.test(v.DATABASE_URL)) {
     ctx.addIssue({ code: "custom", path: ["DATABASE_URL"], message: "points at localhost in production" });
   }
   if (v.APP_URL.startsWith("http://") && !v.APP_URL.includes("localhost")) {

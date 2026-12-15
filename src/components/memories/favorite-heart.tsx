@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useOptimisticTask } from "@/lib/hooks/use-optimistic-task";
 import { toggleMemoryFavoriteAction } from "@/server/actions/memories";
 import { togglePhotoFavoriteAction } from "@/server/actions/photos";
+import { burstHearts } from "@/components/motion/heart-burst";
 import { cn } from "@/lib/utils/cn";
 
 
@@ -35,10 +36,13 @@ export function FavoriteHeart({
   const task = useOptimisticTask(isFavorite);
   const optimistic = task.value;
   const [pop, setPop] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
   const popTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (popTimer.current) clearTimeout(popTimer.current); }, []);
 
   const toggle = async () => {
+    // Celebrate on tap, not after the round trip; a failed save simply reverts the heart.
+    if (!optimistic && button.current) burstHearts(button.current);
     const outcome = await task.run(!optimistic, async () => {
       const fd = new FormData(); fd.set(kind === "memory" ? "memoryId" : "photoId", id);
       if (dateId) fd.set("dateId", dateId);
@@ -58,6 +62,7 @@ export function FavoriteHeart({
 
   return (
     <button
+      ref={button}
       type="button"
       onClick={toggle}
       disabled={task.pending}

@@ -16,7 +16,7 @@ photography-first, mobile-first. **No generic dashboard templates.**
 ## 2 · Tokens
 
 Single source of truth: `src/app/globals.css` (`@theme` + `@theme inline`). JS mirror for
-logic only: `src/lib/design/tokens.ts`, `src/lib/design/motion.ts`. **Never hardcode a raw
+logic only: `src/lib/design/tokens.ts`. **Never hardcode a raw
 hex or px in a component.**
 
 ### Semantic colour (light / dark auto via `prefers-color-scheme`)
@@ -95,6 +95,19 @@ Page transitions: `(app)/template.tsx` re-mounts with `anim-rise`. **`prefers-re
 is respected globally** — a single media rule neutralises every animation and transition.
 Motion is applied to navigation, entrances, selection, overlays, and milestones only — not
 everything.
+
+**Scripted effects (2026-12-15)** — used only where CSS can't do the job, from
+`src/components/motion/`. They use the browser's own IntersectionObserver and Web Animations
+API, **no animation library** (the Motion library was tried first and removed: it added
+~4 KB gz per page, its full `animate()` ~32 KB):
+- `Reveal` — staggered scroll reveal for a list or grid. Only children that start below the
+  fold are hidden, after hydration, so first paint is never delayed. Used on the home/couple
+  stat grids, partner activity and the memory timeline.
+- `AnimatedNumber` — counts a stat up from 0 the first time it is seen.
+- `burstHearts()` — a few hearts float up when something is favourited (`FavoriteHeart`).
+
+All three skip `prefers-reduced-motion`, animate only `transform`/`opacity`, and are shown in
+the `/style` gallery. Cost: about 1–2 KB gz in total; whole-app JS is unchanged.
 
 ## UI preservation rule (2026-11-05)
 

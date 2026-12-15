@@ -3,6 +3,7 @@
 import { startTransition, useState } from "react";
 import Link from "@/components/ui/app-link";
 
+import { Reveal } from "@/components/motion/reveal";
 import { Icon } from "@/components/ui/icon";
 import { relativeTime } from "@/lib/utils/format";
 import { markDatesSeenAction } from "@/server/actions/date";
@@ -36,7 +37,7 @@ export function PartnerActivity({ activity }: { activity: PartnerActivityData })
           <Icon name="x" size="sm" />
         </button>
       </div>
-      <ul className="divide-y divide-line">
+      <Reveal as="ul" className="divide-y divide-line">
         {activity.items.map((item) => (
           <li key={`${item.dateId}-${item.summary}`}>
             <Link
@@ -54,7 +55,7 @@ export function PartnerActivity({ activity }: { activity: PartnerActivityData })
             </Link>
           </li>
         ))}
-      </ul>
+      </Reveal>
     </div>
   );
 }
