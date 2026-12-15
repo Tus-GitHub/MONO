@@ -1,3 +1,4 @@
+import { AnimatedNumber } from "@/components/motion/animated-number";
 import { Avatar } from "@/components/ui/avatar";
 import { Icon } from "@/components/ui/icon";
 import { CouplePhoto } from "@/components/ui/couple-photo";
@@ -24,7 +25,7 @@ function togetherFor(iso: string | null): string | null {
 function Figure({ value, label }: { value: number; label: string }) {
   return (
     <div>
-      <p className="font-display text-2xl font-semibold text-ink">{value}</p>
+      <p className="font-display text-2xl font-semibold text-ink"><AnimatedNumber value={value} /></p>
       <p className="text-xs text-muted">{label}</p>
     </div>
   );
@@ -46,7 +47,7 @@ export function CoupleProfileHeader({ profile }: { profile: CoupleProfile }) {
         )}
         {together ? (
           <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ink/70 px-3 py-1 text-xs font-medium text-paper backdrop-blur-sm">
-            <Icon name="heart" size="xs" className="text-primary" />
+            <Icon name="heart" size="xs" className="anim-heartbeat text-primary" />
             {together} together
           </span>
         ) : null}

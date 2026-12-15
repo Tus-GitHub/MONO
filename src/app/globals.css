@@ -897,6 +897,20 @@ html[data-kb="open"] .mono-call-panel > .scroll-area {
 .mono-itinerary-stop:not(:last-child)::after { content: ""; position: absolute; left: -1px; bottom: -1.1rem; height: 1rem; border-left: 2px dashed color-mix(in srgb, var(--primary) 40%, transparent); }
 .mono-message { -webkit-touch-callout: none; }
 .mono-message > p { -webkit-user-select: none; user-select: none; }
+/* Living touches (2026-12-15): presence pulse, typing dots, heartbeat. Only run when motion is
+   welcome; otherwise they stay as static shapes. Colours come from tokens. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mono-ping { 0% { transform: scale(1); opacity: .55; } 75%, 100% { transform: scale(2.4); opacity: 0; } }
+  @keyframes mono-heartbeat { 0%, 55%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(1); } 42% { transform: scale(1.14); } }
+  @keyframes mono-dot { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-3px); opacity: 1; } }
+  .mono-presence-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--success); animation: mono-ping 2.4s var(--ease-out) infinite; }
+  .anim-heartbeat { animation: mono-heartbeat 2.2s var(--ease-in-out) infinite; transform-origin: center; }
+  .mono-typing-dots > i { animation: mono-dot 1.1s var(--ease-in-out) infinite; }
+  .mono-typing-dots > i:nth-child(2) { animation-delay: 120ms; }
+  .mono-typing-dots > i:nth-child(3) { animation-delay: 240ms; }
+}
+.mono-typing-dots { display: inline-flex; gap: 2px; margin-left: 2px; vertical-align: middle; }
+.mono-typing-dots > i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .7; }
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

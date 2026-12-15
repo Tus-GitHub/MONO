@@ -403,8 +403,9 @@ export function StyleGallery() {
             near-zero — one global rule.
           </p>
           <p className="text-sm text-muted">
-            Motion library (2026-12-15): numbers count up when first seen, lists below the fold
-            rise in one after another, and a favourite sends up a few hearts. All skip reduced motion.
+            Scripted effects (2026-12-15, no library): numbers count up when first seen, lists below
+            the fold rise in one after another, a favourite sends up a few hearts, and presence /
+            typing / heartbeat loop gently. All skip reduced motion.
           </p>
           <div className="flex items-center gap-4">
             <span className="font-display text-2xl font-semibold text-ink">
@@ -421,6 +422,13 @@ export function StyleGallery() {
             >
               <Icon name="heart" />
             </button>
+          </div>
+          <div className="flex items-center gap-5 text-sm text-ink">
+            <span className="inline-flex items-center gap-2">
+              <span className="relative inline-block size-2.5 rounded-full bg-success mono-presence-dot" /> Online
+            </span>
+            <span>Typing<span className="mono-typing-dots" aria-hidden="true"><i /><i /><i /></span></span>
+            <Icon name="heart" className="anim-heartbeat text-primary" />
           </div>
           <Reveal className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {["One", "Two", "Three", "Four", "Five", "Six"].map((label) => (

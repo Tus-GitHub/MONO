@@ -12,6 +12,7 @@ import Link from "@/components/ui/app-link";
 import { useAsyncTask } from "@/lib/hooks/use-async-task";
 import { useToast } from "@/components/ui/toast";
 import { FavoriteHeart } from "@/components/memories/favorite-heart";
+import { Reveal } from "@/components/motion/reveal";
 import { Portal, useHistoryClose, useEscapeKey, useFocusTrap, useScrollLock } from "@/components/ui/_dialog-primitives";
 import { Icon } from "@/components/ui/icon";
 import { Photo } from "@/components/ui/photo";
@@ -82,7 +83,7 @@ export function PhotoWall({
 
   return (
     <>
-      <div className="columns-2 gap-2.5 sm:columns-3 lg:columns-4 [&>*]:mb-2.5">
+      <Reveal className="columns-2 gap-2.5 sm:columns-3 lg:columns-4 [&>*]:mb-2.5" stagger={40}>
         {photos.map((photo, index) => (
           <button
             key={photo.id}
@@ -110,7 +111,7 @@ export function PhotoWall({
             ) : null}
           </button>
         ))}
-      </div>
+      </Reveal>
 
       {cursor && loadMore ? (
         <div ref={sentinel} className="flex justify-center py-4">

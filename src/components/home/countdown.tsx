@@ -33,7 +33,7 @@ export function Countdown({
         className,
       )}
     >
-      <Icon name="clock" size={12} />
+      <Icon name="clock" size={12} className={label === "Today" || label === "Happening now" ? "anim-heartbeat" : undefined} />
       {label}
     </span>
   );

@@ -105,6 +105,10 @@ API, **no animation library** (the Motion library was tried first and removed: i
   stat grids, partner activity and the memory timeline.
 - `AnimatedNumber` — counts a stat up from 0 the first time it is seen.
 - `burstHearts()` — a few hearts float up when something is favourited (`FavoriteHeart`).
+- CSS only (globals.css, inside `prefers-reduced-motion: no-preference`): `.mono-presence-dot`
+  (online ping ring), `.mono-typing-dots` (chat header "Typing…"), `.anim-heartbeat` (couple
+  "together" badge; countdown clock when the date is today / happening now). `Reveal` also wraps
+  the memories photo wall; `AnimatedNumber` the couple-header figures.
 
 All three skip `prefers-reduced-motion`, animate only `transform`/`opacity`, and are shown in
 the `/style` gallery. Cost: about 1–2 KB gz in total; whole-app JS is unchanged.
