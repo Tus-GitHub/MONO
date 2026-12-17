@@ -17,10 +17,3 @@ export interface DeliverablePayload {
   entityId?: string | null;
   data?: Prisma.InputJsonValue;
 }
-
-interface DeliveryResult {
-  channel: string;
-  ok: boolean;
-  skipped?: boolean;
-  error?: string;
-}

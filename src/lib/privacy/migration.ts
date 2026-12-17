@@ -12,7 +12,7 @@ const delegate = (db: PrismaClient | Prisma.TransactionClient, name: string) => 
 // The engineType=client runtime DMMF can omit isId/dbName. Keep these operator-only
 // identifiers explicit: none is derived from database contents or user input.
 const tables: Record<string, [table: string, pk: string]> = {
-  UserAudio: ["user_audio", "userId"], SiteAudio: ["site_audio", "id"],
+  UserAudio: ["user_audio", "userId"], SiteAudio: ["site_audio", "id"], AudioUpload: ["audio_uploads", "id"], ChatVideo: ["chat_videos", "id"], GameChatSignal: ["game_chat_signals", "id"],
   User: ["users", "id"], AdminAccess: ["admin_access", "userId"], Account: ["accounts", "id"],
   AuthSession: ["auth_sessions", "id"], EmailVerificationToken: ["email_verification_tokens", "id"],
   CoupleInvitation: ["couple_invitations", "id"], Couple: ["couples", "id"], Place: ["places", "id"],

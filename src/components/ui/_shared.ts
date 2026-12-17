@@ -23,13 +23,6 @@ export const controlSize = {
 
 export type ControlSize = keyof typeof controlSize;
 
-/** Horizontal padding paired with each control size. */
-export const controlPadX = {
-  sm: "px-3",
-  md: "px-3.5",
-  lg: "px-4",
-} as const;
-
 /* -------------------------------------------------------------------------- */
 /* Button / LinkButton visual language                                        */
 /* -------------------------------------------------------------------------- */

@@ -11,6 +11,7 @@
 - **Security Headers:** `next.config.ts` enforces CSP, `X-Frame-Options: DENY`, `nosniff`, `poweredByHeader: false`, `productionBrowserSourceMaps: false`.
 
 ## Recent Milestones
+- **2026-12-17 (local, unpublished):** Full audit (speed, security, codebase). 294 integration + 694 unit tests, tsc, build green. Fixed `src/lib/privacy/migration.ts` `tables` map (added `AudioUpload`, `ChatVideo`, `GameChatSignal`) and removed dead code. Details in `memory.md`.
 - **2026-12-15 (published):** Merged `feat/allow-local-database` (`d9600cc`, `ALLOW_LOCAL_DATABASE` for the self-hosted server) and made the flag ignored on Vercel (`env.test.ts`). Added scroll reveals, count-up stats and a favourite heart burst (`src/components/motion/`) on built-in browser APIs, no library (Motion was tried and removed for size); about 1–2 KB gz in total.
 - **2026-11-19 (`da17433`):** Hardened `next.config.ts` (`poweredByHeader: false`, `productionBrowserSourceMaps: false`); audited dependencies.
 - **2026-11-18 (`57d7ceb`):** Added `loading.tsx` skeletons for `/games`, `/settings`, and `/chat`.

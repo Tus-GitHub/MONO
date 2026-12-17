@@ -35,13 +35,3 @@ export function SkeletonCard({ className }: { className?: string }) {
     </div>
   );
 }
-
-export function SkeletonImageGrid({ count = 6 }: { count?: number }) {
-  return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" aria-hidden="true">
-      {Array.from({ length: count }).map((_, index) => (
-        <Skeleton key={index} className="aspect-[4/3] rounded-lg" />
-      ))}
-    </div>
-  );
-}

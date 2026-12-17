@@ -12,9 +12,9 @@ import { normaliseForFingerprint, redact, tidyStack, truncate } from "./redact";
  *   with a rising count) and pruned automatically.
  * - Logging must never break the request: every failure here is swallowed.
  */
-export type LogLevel = "INFO" | "WARN" | "ERROR";
+type LogLevel = "INFO" | "WARN" | "ERROR";
 
-export interface LogEventInput {
+interface LogEventInput {
   level: LogLevel;
   /** Short area name: "auth", "ratelimit", "upload", "places", "server", "email"… */
   source: string;

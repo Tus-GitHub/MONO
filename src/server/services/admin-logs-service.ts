@@ -16,8 +16,6 @@ const querySchema = z.object({
   page: z.coerce.number().int().min(1).max(10000).default(1).catch(1),
 });
 
-export type AdminLogQuery = z.infer<typeof querySchema>;
-
 /** Admin-only, read-only view of the redacted `app_logs` table, newest activity first. */
 export async function getAdminLogs(rawParams: Record<string, unknown>) {
   await requireAdmin();

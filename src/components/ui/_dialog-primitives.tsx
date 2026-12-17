@@ -232,10 +232,6 @@ export function useBackButton(
   }, [active, entryId]);
 }
 
-export function useBodyRef() {
-  return useRef<HTMLDivElement>(null);
-}
-
 /** Keep a viewer mounted until its synthetic Back entry is gone. Otherwise a
  * new navigation can race the asynchronous traversal after the viewer disappears. */
 export function useHistoryClose(onClose: () => void) {
